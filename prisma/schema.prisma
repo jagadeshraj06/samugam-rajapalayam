@@ -1,0 +1,699 @@
+// 24 மனை தெலுங்கு செட்டியார் சமூகம் — Rajapalayam
+// All tables: enable RLS in SQL with no public policies.
+// App data access is server-side only via Prisma (service connection).
+//
+// Money: integer paise (1 INR = 100 paise). Legacy Decimal columns kept for
+// imported cashbook until Integrity cutover (Phase E).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  VIEWER
+}
+
+enum MemberStatus {
+  ACTIVE
+  INACTIVE
+  DECEASED
+}
+
+enum TaxCategory {
+  STANDARD
+  HALF
+  CUSTOM
+  EXEMPT
+}
+
+enum DeactivateDuesPolicy {
+  KEEP_PENDING
+  WAIVE
+}
+
+enum PaymentMode {
+  CASH
+  BANK
+  UPI
+  CHEQUE
+  OTHER
+}
+
+enum LedgerAccount {
+  CASH_BOOK
+  BANK
+}
+
+enum LedgerDirection {
+  IN
+  OUT
+}
+
+enum LedgerSourceType {
+  TAX_PAYMENT
+  RENT_PAYMENT
+  LOAN_DISBURSEMENT
+  LOAN_REPAYMENT
+  FESTIVAL
+  EXPENSE
+  DONATION
+  OPENING
+  DUE_WAIVE
+  ADJUSTMENT
+  REVERSAL
+  OTHER
+}
+
+enum DueKind {
+  TAX
+  ARREARS
+  ADJUSTMENT
+  OTHER
+}
+
+enum PropertyType {
+  HOUSE
+  SHOP
+  MEDICAL_SHOP
+  CHAVADI
+  OTHER
+}
+
+enum LoanRepaymentTarget {
+  PRINCIPAL
+  INTEREST
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  EXPORT
+  LOGIN
+  BACKUP
+  VOID
+  REVERSE
+  WAIVE
+  MERGE
+  DEACTIVATE
+  REACTIVATE
+  APPROVE
+  LOCK
+}
+
+model AppUser {
+  id        String   @id @db.Uuid
+  email     String   @unique
+  fullName  String
+  role      Role     @default(VIEWER)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  auditLogs AuditLog[]
+
+  @@map("app_users")
+}
+
+model Settings {
+  id                   String   @id @default(cuid())
+  communityName        String   @default("24 மனை தெலுங்கு செட்டியார் சமூகம்")
+  communityNameEn      String?  @default("24 Manai Telugu Chettiar Samugam")
+  address              String?  @default("Rajapalayam, Tamil Nadu")
+  contactPhone         String?
+  contactEmail         String?
+  logoUrl              String?
+  signatureUrl         String?
+  /// Financial year starts 1 April
+  fyStartMonth         Int      @default(4)
+  fyStartDay           Int      @default(1)
+  receiptPrefix        String   @default("R")
+  expenseVoucherPrefix String   @default("EXP")
+  nextReceiptNumber    Int      @default(1)
+  nextExpenseNumber    Int      @default(1)
+  currency             String   @default("INR")
+  /// Simple interest monthly rate (e.g. 0.025 = 2.5%)
+  interestRateMonthly  Decimal  @default(0.025) @db.Decimal(10, 6)
+  /// Interest posting period in months (default quarterly = 3)
+  interestPostMonths   Int      @default(3)
+  /// Tax amounts in paise (₹1,300 = 130000)
+  taxStandardPaise     BigInt   @default(130000)
+  taxHalfPaise         BigInt   @default(65000)
+  /// Backdated entry older than N days requires a reason
+  backdateThresholdDays Int     @default(7)
+  /// Waive above this (paise) needs Super Admin approval
+  waiveApprovalLimitPaise BigInt @default(500000)
+  requireApprovalForReversal Boolean @default(true)
+  cashOpeningPaise     BigInt   @default(0)
+  bankOpeningPaise     BigInt   @default(0)
+  /// Added to each active member when someone is marked deceased (₹20 = 2000 paise)
+  deathContributionPaise BigInt @default(2000)
+  backupFrequency      String   @default("daily")
+  backupTime           String   @default("02:00")
+  backupRetainDays     Int      @default(30)
+  lastBackupAt         DateTime?
+  updatedAt            DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  userId     String?     @db.Uuid
+  user       AppUser?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     AuditAction
+  entityType String
+  entityId   String?
+  summary    String
+  /// before / after snapshots and extra context
+  details    Json?
+  createdAt  DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+model Member {
+  id               String       @id @default(cuid())
+  memberNo         Int?         @unique
+  name             String
+  nameNormalized   String       @default("")
+  remark           String?
+  phone            String?
+  address          String?
+  status           MemberStatus @default(ACTIVE)
+  taxCategory      TaxCategory?
+  taxCustomPaise   BigInt?
+  exemptReason     String?
+  isNonMemberPayer Boolean      @default(false)
+  whatsappOptIn    Boolean      @default(false)
+  deletedAt        DateTime?
+  deactivatedAt    DateTime?
+  deactivatedById  String?      @db.Uuid
+  deactivateReason String?
+  deactivateDuesPolicy DeactivateDuesPolicy?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  taxAssessments  TaxAssessment[]
+  taxPayments     TaxPayment[]
+  taxDues         TaxDue[]
+  moneyPayments   MoneyPayment[]
+  rentPayments    RentPayment[]
+  leases          Lease[]
+  loans           Loan[]
+  ledgerEntries   LedgerEntry[]
+  notes           MemberNote[]
+  mergeSources    MemberMerge[] @relation("MergeSource")
+  mergeTargets    MemberMerge[] @relation("MergeTarget")
+
+  @@index([nameNormalized])
+  @@index([deletedAt])
+  @@index([phone])
+  @@map("members")
+}
+
+model MemberNote {
+  id        String   @id @default(cuid())
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id])
+  body      String
+  createdBy String?  @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([memberId, createdAt])
+  @@map("member_notes")
+}
+
+model MemberMerge {
+  id           String    @id @default(cuid())
+  sourceId     String
+  targetId     String
+  source       Member    @relation("MergeSource", fields: [sourceId], references: [id])
+  target       Member    @relation("MergeTarget", fields: [targetId], references: [id])
+  note         String?
+  details      Json?
+  createdById  String?   @db.Uuid
+  createdAt    DateTime  @default(now())
+  reversedAt   DateTime?
+  reversedById String?   @db.Uuid
+
+  @@map("member_merges")
+}
+
+model TaxCampaign {
+  id             String   @id @default(cuid())
+  name           String
+  financialYear  String
+  standardAmount Decimal  @db.Decimal(12, 2)
+  halfAmount     Decimal? @db.Decimal(12, 2)
+  /// Paise mirrors (preferred going forward)
+  standardPaise  BigInt?
+  halfPaise      BigInt?
+  startsOn       DateTime?
+  endsOn         DateTime?
+  isActive       Boolean  @default(true)
+  /// True after "Generate dues" has been confirmed for this campaign
+  duesGeneratedAt DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  assessments TaxAssessment[]
+  payments    TaxPayment[]
+  dues        TaxDue[]
+
+  @@unique([name, financialYear])
+  @@map("tax_campaigns")
+}
+
+/// Legacy assessment rows from import — kept; new code prefers TaxDue
+model TaxAssessment {
+  id         String      @id @default(cuid())
+  campaignId String
+  campaign   TaxCampaign @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  memberId   String
+  member     Member      @relation(fields: [memberId], references: [id])
+  dueAmount  Decimal     @db.Decimal(12, 2)
+  note       String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@unique([campaignId, memberId])
+  @@map("tax_assessments")
+}
+
+/// Source of truth for what a member owes (tax / arrears). Pending is calculated.
+model TaxDue {
+  id            String      @id @default(cuid())
+  memberId      String
+  member        Member      @relation(fields: [memberId], references: [id])
+  campaignId    String?
+  campaign      TaxCampaign? @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  taxYear       String
+  kind          DueKind     @default(TAX)
+  amountPaise   BigInt
+  waivedPaise   BigInt      @default(0)
+  waiveReason   String?
+  waivedById    String?     @db.Uuid
+  waivedAt      DateTime?
+  note          String?
+  effectiveFrom DateTime    @default(now())
+  createdById   String?     @db.Uuid
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  allocations PaymentAllocation[]
+
+  @@unique([memberId, taxYear, kind])
+  @@index([campaignId])
+  @@index([taxYear])
+  @@map("tax_dues")
+}
+
+/// Legacy tax payment rows — kept for import history
+model TaxPayment {
+  id         String      @id @default(cuid())
+  campaignId String
+  campaign   TaxCampaign @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  memberId   String?
+  member     Member?     @relation(fields: [memberId], references: [id])
+  payerName  String
+  amount     Decimal     @db.Decimal(12, 2)
+  paidOn     DateTime
+  mode       PaymentMode @default(CASH)
+  remark     String?
+  receiptId  String?     @unique
+  receipt    Receipt?    @relation(fields: [receiptId], references: [id])
+  /// Link to new MoneyPayment when backfilled / dual-written
+  moneyPaymentId String? @unique
+  moneyPayment   MoneyPayment? @relation(fields: [moneyPaymentId], references: [id])
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([campaignId, memberId])
+  @@map("tax_payments")
+}
+
+/// Canonical payment document (Phase B+). Append-only; void via reversal.
+model MoneyPayment {
+  id              String        @id @default(cuid())
+  memberId        String?
+  member          Member?       @relation(fields: [memberId], references: [id])
+  partyName       String
+  amountPaise     BigInt
+  paidOn          DateTime
+  mode            PaymentMode   @default(CASH)
+  account         LedgerAccount @default(CASH_BOOK)
+  remark          String?
+  idempotencyKey  String        @unique
+  receiptId       String?       @unique
+  receipt         Receipt?      @relation(fields: [receiptId], references: [id])
+  voidedAt        DateTime?
+  voidReason      String?
+  voidedById      String?       @db.Uuid
+  reversesPaymentId String?
+  reversesPayment MoneyPayment? @relation("PaymentReversal", fields: [reversesPaymentId], references: [id])
+  reversedBy      MoneyPayment[] @relation("PaymentReversal")
+  createdById     String?       @db.Uuid
+  createdAt       DateTime      @default(now())
+
+  allocations PaymentAllocation[]
+  taxPayment  TaxPayment?
+  ledgerEntries LedgerEntry[]
+
+  @@index([memberId, paidOn])
+  @@index([paidOn])
+  @@map("money_payments")
+}
+
+model PaymentAllocation {
+  id          String       @id @default(cuid())
+  paymentId   String
+  payment     MoneyPayment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  dueId       String
+  due         TaxDue       @relation(fields: [dueId], references: [id], onDelete: Restrict)
+  amountPaise BigInt
+  createdAt   DateTime     @default(now())
+
+  @@unique([paymentId, dueId])
+  @@index([dueId])
+  @@map("payment_allocations")
+}
+
+model Property {
+  id        String       @id @default(cuid())
+  name      String
+  type      PropertyType
+  address   String?
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  leases Lease[]
+
+  @@map("properties")
+}
+
+model Lease {
+  id              String    @id @default(cuid())
+  propertyId      String
+  property        Property  @relation(fields: [propertyId], references: [id])
+  memberId        String?
+  member          Member?   @relation(fields: [memberId], references: [id])
+  tenantName      String
+  startDate       DateTime
+  endDate         DateTime?
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  rentRates    RentRate[]
+  rentPayments RentPayment[]
+
+  @@map("leases")
+}
+
+model RentRate {
+  id         String   @id @default(cuid())
+  leaseId    String
+  lease      Lease    @relation(fields: [leaseId], references: [id], onDelete: Cascade)
+  monthlyRent Decimal @db.Decimal(12, 2)
+  monthlyRentPaise BigInt?
+  effectiveFrom DateTime
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@index([leaseId, effectiveFrom])
+  @@map("rent_rates")
+}
+
+model RentPayment {
+  id          String      @id @default(cuid())
+  leaseId     String
+  lease       Lease       @relation(fields: [leaseId], references: [id], onDelete: Restrict)
+  memberId    String?
+  member      Member?     @relation(fields: [memberId], references: [id])
+  /// Calendar month the rent is for (1st of that month)
+  rentMonth   DateTime
+  amount      Decimal     @db.Decimal(12, 2)
+  amountPaise BigInt?
+  paidOn      DateTime
+  mode        PaymentMode @default(CASH)
+  remark      String?
+  receiptId   String?     @unique
+  receipt     Receipt?    @relation(fields: [receiptId], references: [id])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([leaseId, rentMonth])
+  @@map("rent_payments")
+}
+
+model LedgerCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  nameTamil String?
+  isSystem  Boolean  @default(false)
+  /// Placeholder for future death-fund dues
+  isDeathFund Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  entries LedgerEntry[]
+
+  @@map("ledger_categories")
+}
+
+model LedgerEntry {
+  id           String        @id @default(cuid())
+  entryDate    DateTime?
+  hasNoDate    Boolean       @default(false)
+  partyName    String
+  account      LedgerAccount @default(CASH_BOOK)
+  categoryId   String?
+  category     LedgerCategory? @relation(fields: [categoryId], references: [id])
+  remark       String?
+  /// Legacy imported cashbook columns (rupees). Do not use for new money.
+  income       Decimal       @default(0) @db.Decimal(14, 2)
+  expense      Decimal       @default(0) @db.Decimal(14, 2)
+  /// Finance-grade SoT fields (paise). Null = legacy import row.
+  amountPaise  BigInt?
+  direction    LedgerDirection?
+  memberId     String?
+  member       Member?       @relation(fields: [memberId], references: [id])
+  sourceType   LedgerSourceType?
+  sourceId     String?
+  moneyPaymentId String?
+  moneyPayment MoneyPayment? @relation(fields: [moneyPaymentId], references: [id])
+  receiptId    String?
+  receipt      Receipt?      @relation(fields: [receiptId], references: [id])
+  voucherId    String?
+  voucher      Voucher?      @relation(fields: [voucherId], references: [id])
+  createdById  String?       @db.Uuid
+  voidedAt     DateTime?
+  voidedById   String?       @db.Uuid
+  voidReason   String?
+  reversesEntryId String?
+  reversesEntry LedgerEntry? @relation("LedgerReversal", fields: [reversesEntryId], references: [id])
+  reversedBy    LedgerEntry[] @relation("LedgerReversal")
+  idempotencyKey String?     @unique
+  createdAt    DateTime      @default(now())
+  /// Legacy only — new finance rows must not mutate amount fields
+  updatedAt    DateTime      @updatedAt
+
+  @@index([entryDate])
+  @@index([hasNoDate])
+  @@index([memberId])
+  @@index([sourceType, sourceId])
+  @@index([moneyPaymentId])
+  @@map("ledger_entries")
+}
+
+model Loan {
+  id               String    @id @default(cuid())
+  borrowerId       String?
+  borrower         Member?   @relation(fields: [borrowerId], references: [id])
+  borrowerName     String
+  principal        Decimal   @db.Decimal(14, 2)
+  principalPaise   BigInt?
+  interestAccrued  Decimal   @default(0) @db.Decimal(14, 2)
+  interestAccruedPaise BigInt?
+  startDate        DateTime
+  lastInterestAt   DateTime?
+  isClosed         Boolean   @default(false)
+  remark           String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  repayments LoanRepayment[]
+  postings   InterestPosting[]
+
+  @@index([borrowerName])
+  @@map("loans")
+}
+
+model InterestPosting {
+  id        String   @id @default(cuid())
+  loanId    String
+  loan      Loan     @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  postedOn  DateTime
+  amount    Decimal  @db.Decimal(14, 2)
+  amountPaise BigInt?
+  rateUsed  Decimal  @db.Decimal(10, 6)
+  months    Int
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@map("interest_postings")
+}
+
+model LoanRepayment {
+  id        String              @id @default(cuid())
+  loanId    String
+  loan      Loan                @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  paidOn    DateTime
+  amount    Decimal             @db.Decimal(14, 2)
+  amountPaise BigInt?
+  target    LoanRepaymentTarget
+  remark    String?
+  receiptId String?             @unique
+  receipt   Receipt?            @relation(fields: [receiptId], references: [id])
+  createdAt DateTime            @default(now())
+
+  @@map("loan_repayments")
+}
+
+model FestivalEvent {
+  id           String   @id @default(cuid())
+  name         String
+  financialYear String?
+  budget       Decimal? @db.Decimal(14, 2)
+  budgetPaise  BigInt?
+  startsOn     DateTime?
+  endsOn       DateTime?
+  note         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  lineItems FestivalLineItem[]
+
+  @@map("festival_events")
+}
+
+model FestivalLineItem {
+  id              String   @id @default(cuid())
+  eventId         String
+  event           FestivalEvent @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  vendorName      String
+  description     String?
+  amount          Decimal  @db.Decimal(14, 2)
+  amountPaise     BigInt?
+  isAdvance       Boolean  @default(false)
+  linkedItemId    String?
+  linkedItem      FestivalLineItem?  @relation("FestivalLink", fields: [linkedItemId], references: [id])
+  settlements     FestivalLineItem[] @relation("FestivalLink")
+  entryDate       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([eventId, vendorName])
+  @@map("festival_line_items")
+}
+
+model Receipt {
+  id           String   @id @default(cuid())
+  number       Int
+  prefix       String
+  fullNumber   String   @unique
+  issuedOn     DateTime @default(now())
+  payerName    String
+  memberId     String?
+  amount       Decimal  @db.Decimal(14, 2)
+  amountPaise  BigInt?
+  purpose      String?
+  mode         PaymentMode @default(CASH)
+  voidedAt     DateTime?
+  voidReason   String?
+  voidedById   String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  taxPayment    TaxPayment?
+  rentPayment   RentPayment?
+  loanRepayment LoanRepayment?
+  moneyPayment  MoneyPayment?
+  ledgerEntries LedgerEntry[]
+
+  @@index([issuedOn])
+  @@index([number])
+  @@map("receipts")
+}
+
+model Voucher {
+  id           String   @id @default(cuid())
+  number       Int
+  prefix       String
+  fullNumber   String   @unique
+  issuedOn     DateTime @default(now())
+  payeeName    String
+  amount       Decimal  @db.Decimal(14, 2)
+  amountPaise  BigInt?
+  purpose      String?
+  voidedAt     DateTime?
+  voidReason   String?
+  voidedById   String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  ledgerEntries LedgerEntry[]
+
+  @@map("vouchers")
+}
+
+model PeriodLock {
+  id          String   @id @default(cuid())
+  /// Inclusive start (date)
+  periodStart DateTime @db.Date
+  /// Inclusive end (date)
+  periodEnd   DateTime @db.Date
+  label       String
+  lockedAt    DateTime @default(now())
+  lockedById  String?  @db.Uuid
+  note        String?
+
+  @@unique([periodStart, periodEnd])
+  @@map("period_locks")
+}
+
+model CashClosing {
+  id              String   @id @default(cuid())
+  closingDate     DateTime @db.Date
+  account         LedgerAccount @default(CASH_BOOK)
+  expectedPaise   BigInt
+  countedPaise    BigInt
+  differencePaise BigInt
+  note            String?
+  createdById     String?  @db.Uuid
+  createdAt       DateTime @default(now())
+
+  @@unique([closingDate, account])
+  @@map("cash_closings")
+}
+
+/// Optional WhatsApp — mock provider only for now
+model WhatsAppMessage {
+  id          String   @id @default(cuid())
+  memberId    String?
+  phone       String
+  body        String
+  status      String   @default("mocked")
+  providerRef String?
+  createdAt   DateTime @default(now())
+
+  @@map("whatsapp_messages")
+}

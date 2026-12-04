@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { Manrope, Noto_Sans_Tamil, Geist_Mono } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
+import "./globals.css";
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const notoTamil = Noto_Sans_Tamil({
+  variable: "--font-noto-tamil",
+  subsets: ["tamil"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "24 மனை தெலுங்கு செட்டியார் சமூகம்",
+    template: "%s · 24 மனை சமூகம்",
+  },
+  description:
+    "Community accounts for 24 மனை தெலுங்கு செட்டியார் சமூகம், Rajapalayam — members, tax, rent, ledger, loans and festivals.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+    ],
+    apple: "/community-logo.jpg",
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="ta"
+      className={`${manrope.variable} ${notoTamil.variable} ${geistMono.variable} h-full bg-cream antialiased`}
+    >
+      <body className="flex min-h-dvh flex-col bg-cream font-sans text-foreground">
+        {children}
+        <Toaster position="top-center" richColors />
+      </body>
+    </html>
+  );
+}

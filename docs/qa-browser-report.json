@@ -1,0 +1,226 @@
+{
+  "pages": {
+    "/": {
+      "status": 200,
+      "url": "http://localhost:3000/",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Good afternoon, Admin Saturday, 28 November · Live data from community Excel sheets Tax collected ₹2,15,500 2026 பொங்கல் வரி Active members 142 View all Pending dues ₹76,700 59 members Review pending 118% Tax collection, 2026 168 of 142 paid Open tax Books snapshot Ledger income ₹7,32,237 Ledger expense ₹6,30,206 Open loans",
+      "markers": {
+        "taxCollected": true,
+        "activeMembers": true,
+        "pendingDues": true,
+        "taxPaidCount": true,
+        "markPaid": false
+      }
+    },
+    "/members": {
+      "status": 200,
+      "url": "http://localhost:3000/members",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Members 142 in register · Live data from Book.xlsx Print list All Tax paid Tax pending Mச 1. M.R.K. பரமசிவம் செட்டியார் — Tax paid Delete Mர 2. M.R.K.P.கார்த்திக் ராஜ் வெளியூர் Tax pending Delete M. 3. M.R.K.P.பிரபாகர் — Tax pending Delete M. 4. M.R.K.P.சுரேஷ் — Tax pending Delete M. 5. M.K.கண்ணன் — Tax paid Delete Kப ",
+      "markers": {
+        "addForm": true,
+        "printList": true,
+        "filters": true,
+        "deleteBtn": true,
+        "edit": false,
+        "merge": false
+      }
+    },
+    "/members?tax=paid": {
+      "status": 200,
+      "url": "http://localhost:3000/members?tax=paid",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Members 143 in register · Live data from Book.xlsx Print list All Tax paid Tax pending Mச 1. M.R.K. பரமசிவம் செட்டியார் — Tax paid Delete M. 5. M.K.கண்ணன் — Tax paid Delete Kப 6. K.முகேஷ் பாபு — Tax paid Delete M. 8. M.K.மூர்த்தி — Tax paid Delete Mச 9. M.தீபன் சக்கரவர்த்தி — Tax paid Delete R. 12. R.V.V.ராஜேந்திரன் —",
+      "markers": {}
+    },
+    "/members?tax=pending": {
+      "status": 200,
+      "url": "http://localhost:3000/members?tax=pending",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Members 143 in register · Live data from Book.xlsx Print list All Tax paid Tax pending Mர 2. M.R.K.P.கார்த்திக் ராஜ் வெளியூர் Tax pending Delete M. 3. M.R.K.P.பிரபாகர் — Tax pending Delete M. 4. M.R.K.P.சுரேஷ் — Tax pending Delete M. 7. M.K.குணசேகரன் — Tax pending Delete V. 10. V.முருகன் டிரைவர் Tax pending Delete R. 1",
+      "markers": {}
+    },
+    "/members?tax=all": {
+      "status": 200,
+      "url": "http://localhost:3000/members?tax=all",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Members 143 in register · Live data from Book.xlsx Print list All Tax paid Tax pending Mச 1. M.R.K. பரமசிவம் செட்டியார் — Tax paid Delete Mர 2. M.R.K.P.கார்த்திக் ராஜ் வெளியூர் Tax pending Delete M. 3. M.R.K.P.பிரபாகர் — Tax pending Delete M. 4. M.R.K.P.சுரேஷ் — Tax pending Delete M. 5. M.K.கண்ணன் — Tax paid Delete Kப ",
+      "markers": {}
+    },
+    "/tax": {
+      "status": 200,
+      "url": "http://localhost:3000/tax",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Tax 2026 பொங்கல் வரி · Live payments from Excel View pending Collected ₹2,15,500 Pending ₹76,700 118% Progress 168 of 142 paid Recent payments K. K.காளிராஜ் Fuzzy match → K.K.காளிராஜ் ₹1,300 Cக C.D. காளிராஜ் Created as non-member payer ₹1,300 Cஅ c. அழகர்சாமி Created as non-member payer ₹1,300 Kப K. ராம்குமார் பெங்",
+      "markers": {
+        "collected": true,
+        "pending": true,
+        "recordPayment": false,
+        "yearSelector": false,
+        "halfRate": true
+      }
+    },
+    "/pending": {
+      "status": 200,
+      "url": "http://localhost:3000/pending",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Pending 59 members · ₹76,700 · calculated, never typed Member Remark Due Mர 2. M.R.K.P.கார்த்திக் ராஜ் வெளியூர் ₹1,300 M. 3. M.R.K.P.பிரபாகர் — ₹1,300 M. 4. M.R.K.P.சுரேஷ் — ₹1,300 M. 7. M.K.குணசேகரன் — ₹1,300 V. 10. V.முருகன் டிரைவர் ₹1,300 R. 11. R.V.V.நடராஜன் — ₹1,300 Kர 15. K.G.மாரி ராஜ் — ₹1,300 K. 16",
+      "markers": {
+        "due": true,
+        "markPaid": false,
+        "print": false,
+        "filters": false
+      }
+    },
+    "/properties": {
+      "status": 200,
+      "url": "http://localhost:3000/properties",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Properties & rent Houses, shops, medical shop and chavadi · rent month vs paid date · live from ledger Tenants 26 Paid (on books) ₹2,01,750 Outstanding ₹6,40,650 HOUSE G. ராஜ்குமார் வீடு Tenant: G. ராஜ்குமார் Current rent ₹10,000 Due ₹80,000 Paid ₹10,000 Outstanding ₹70,000 Rent month Paid on Amount Feb 2026 03 Mar 20",
+      "markers": {
+        "outstanding": true,
+        "addProperty": false,
+        "rentMonth": true
+      }
+    },
+    "/ledger": {
+      "status": 200,
+      "url": "http://localhost:3000/ledger",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Income 261 entries · 141 without date · 132 need name review Income ₹7,32,237 Expense ₹6,30,206 Balance ₹1,02,031 Date Party Category Income Expense Balance 27 Nov 2026 மாதக்கடை பொருட்கள் Groceries — ₹3,446 ₹1,18,011 25 Nov 2026 பாலா முருகன் ஐயர் Salary — ₹9,000 ₹1,21,457 23 Nov 2026 காந்தி Home Rent ₹4,300 — ₹1,30,457 23 Nov 20",
+      "markers": {
+        "income": true,
+        "expense": true,
+        "balance": true,
+        "noDate": true,
+        "addEntry": false,
+        "filterUI": false
+      }
+    },
+    "/loans": {
+      "status": 200,
+      "url": "http://localhost:3000/loans",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Loans & interest வட்டி கணக்கு · 2.5% / month · posted every 3 months Principal ₹2,10,000 Interest accrued ₹3,04,708 After next quarter ₹3,20,458 Borrower அசல் வட்டி Next quarter C.R.மாரியப்பன்interest only ₹0 ₹3,750 ₹3,750 D. கனிமுருகன் ₹10,000 ₹24,000 ₹24,750 D. வசந்த குமார் ₹10,000 ₹2,250 ₹3,000 G . ராமராஜ்interest only ₹0 ₹1,",
+      "markers": {
+        "interestOnly": true,
+        "principal": true,
+        "addLoan": false
+      }
+    },
+    "/festivals": {
+      "status": 200,
+      "url": "http://localhost:3000/festivals",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Festival accounts திருவிழா / festival accounts Line items total ₹3,74,273 Sheet typed total ₹3,73,547 Mismatch ₹726 Old sheet was ₹726 off — now calculated from line items Line items மைக் செட் அட்வான்ஸ்advance ₹5,000 நையாண்டி மேளம் அட்வான்ஸ்advance ₹15,000 பந்தல் அட்வான்ஸ்advance ₹1,000 தீ பந்தம் அட்வான்ஸ்advance ₹1,000 திருவிழ",
+      "markers": {
+        "lineItems": true,
+        "byVendor": true,
+        "advance": true,
+        "addEvent": false
+      }
+    },
+    "/reports": {
+      "status": 200,
+      "url": "http://localhost:3000/reports",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Reports Live summaries from imported books Income & expenditure Income ₹7,32,237 · Expense ₹6,30,206 Open Tax paid / pending Collected ₹2,15,500 · Pending ₹76,700 (59) Open Loan interest Principal ₹2,10,000 · Interest ₹3,04,708 Open Festival summary Items ₹3,74,273 · Sheet ₹3,73,547 · Δ ₹726 Open",
+      "markers": {
+        "ie": true,
+        "tax": true,
+        "loan": true,
+        "festival": true,
+        "rent": false,
+        "export": false,
+        "print": false
+      }
+    },
+    "/settings": {
+      "status": 200,
+      "url": "http://localhost:3000/settings",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Settings Community profile, financial year, receipts and interest Community and receipt settings Community name Address Contact number Email Receipt prefix Expense voucher prefix Interest % per month (e.g. 2.5) Interest post months Backup frequency Backup time Keep backups (days) Next receipt number is managed automatically when rece",
+      "markers": {
+        "community": true,
+        "receiptPrefix": true,
+        "interest": true,
+        "logo": false,
+        "nextReceipt": true,
+        "categories": false,
+        "fy": true
+      }
+    },
+    "/users": {
+      "status": 200,
+      "url": "http://localhost:3000/users",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Users App unlock is shared for now · role matrix ready for later Access model The app opens with a single community password (APP_ACCESS_PASSWORD). Server helpers for Super Admin / Admin / Viewer are already in place for when you add named users later. Until then, unlock grants full operator access. Super Admin — settings, users, ba",
+      "markers": {
+        "addUser": false,
+        "matrix": true,
+        "unlockNote": true
+      }
+    },
+    "/audit": {
+      "status": 200,
+      "url": "http://localhost:3000/audit",
+      "snippet": "24 24 மனை தெலுங்கு செட்டியார் சமூகம் ராஜபாளையம் Home Members Tax Pending Income Reports More + Add member AD Activity log & backup Who changed what · backup marker Log User Action Record Date cmx0awmz Admin Soft-deleted member member · cmx0aw6r 28 Nov, 04:32 pm cmx0aw6z Admin Added member QA Test உதயப் 724777 member · cmx0aw6r 28 Nov, 04:32 pm cmx0asej Admin Added member Udhayaprakash member · cmx0asea 28 Nov, 04:29 pm Backup Frequency Daily",
+      "markers": {
+        "runBackup": true,
+        "lastBackup": true,
+        "excel": false,
+        "mockNote": true
+      }
+    },
+    "/receipts": {
+      "status": 404,
+      "url": "http://localhost:3000/receipts",
+      "text": "404 This page could not be found."
+    },
+    "/expenses": {
+      "status": 404,
+      "url": "http://localhost:3000/expenses",
+      "text": "404 This page could not be found."
+    },
+    "/vouchers": {
+      "status": 404,
+      "url": "http://localhost:3000/vouchers",
+      "text": "404 This page could not be found."
+    },
+    "/members/statement": {
+      "status": 404,
+      "url": "http://localhost:3000/members/statement",
+      "text": "404 This page could not be found."
+    }
+  },
+  "flows": {
+    "addMember": {
+      "name": "QA Test உதயப் 724777",
+      "found": true,
+      "snippet": "24\n\n24 மனை தெலுங்கு செட்டியார் சமூகம்\n\nராஜபாளையம்\n\nHome\nMembers\nTax\nPending\nIncome\nReports\nMore\n+ Add member\nAD\nMembers\n\n1 in register · Live data from Book.xlsx\n\nPrint list\nAll\nTax paid\nTax pending\nQ7\n\n143. QA Test உதயப் 724777\n\n9999990001\n\nTax pending\nDelete\nAdd new member\nFull name\nPhone\nRemark\nAddress\nSave member"
+    },
+    "tamilSearch": {
+      "hasResults": true,
+      "snippet": "24\n\n24 மனை தெலுங்கு செட்டியார் சமூகம்\n\nராஜபாளையம்\n\nHome\nMembers\nTax\nPending\nIncome\nReports\nMore\n+ Add member\nAD\nMembers\n\n5 in register · Live data from Book.xlsx\n\nPrint list\nAll\nTax paid\nTax pending\nMச\n\n1. M.R.K. பரமசிவம் செட்டியார்\n\n—\n\nTax paid\nDelete\nPச\n\n23. P.பெருமாள் செட்டியார்\n\n—\n\nTax paid\nDelete\nPச\n\n31. P.M.முருகன் செட்டியார்\n\nவெளியூர்\n\nTax p"
+    },
+    "filter_paid": {
+      "len": 3875,
+      "hasTaxPaidBadge": true
+    },
+    "filter_pending": {
+      "len": 3233,
+      "hasTaxPaidBadge": true
+    },
+    "filter_all": {
+      "len": 6850,
+      "hasTaxPaidBadge": true
+    },
+    "softDelete": {
+      "gone": true,
+      "snippet": "24\n\n24 மனை தெலுங்கு செட்டியார் சமூகம்\n\nராஜபாளையம்\n\nHome\nMembers\nTax\nPending\nIncome\nReports\nMore\n+ Add member\nAD\nMembers\n\n0 in register · Live data from Book.xlsx\n\nPrint list\nAll\nTax paid\nTax pending\nNo members match this search.\nAdd new member\nFull name\nPhone\nRemark\nAddress\nSave member"
+    },
+    "settingsPrefix": {
+      "oldPrefix": "R",
+      "saved": "QA",
+      "ok": true
+    },
+    "backup": {
+      "lastBackupNotYet": false,
+      "hasBackupLog": true,
+      "snippet": "24\n\n24 மனை தெலுங்கு செட்டியார் சமூகம்\n\nராஜபாளையம்\n\nHome\nMembers\nTax\nPending\nIncome\nReports\nMore\n+ Add member\nAD\nActivity log & backup\n\nWho changed what · backup marker\n\nLog\tUser\tAction\tRecord\tDate\ncmx0awmz\tAdmin\tSoft-deleted member\tmember · cmx0aw6r\t28 Nov, 04:32 pm\ncmx0aw6z\tAdmin\tAdded member QA Test உதயப் 724777\tmember · cmx0aw6r\t28 Nov, 04:32 pm\ncmx0asej\tAdmin\tAdded member Udhayaprakash\tmember · cmx0asea\t28 Nov, 04:29 pm\nBackup\nFrequency\nDaily\nTime\n02:00\nKeep for\n30 days\nLast backup\n28 Nov 2026, 04:32 pm\nRun backup now\n\nMarks a successful backup timestamp. Wire this to your Supabase / pg_du"
+    },
+    "printListHref": "#print"
+  },
+  "errors": [],
+  "unlock": {
+    "url": "http://localhost:3000/",
+    "ok": true
+  }
+}

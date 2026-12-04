@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "campaign": "2026 பொங்கல் வரி",
+    "fy": "2026-27",
+    "standardAmount": 1300,
+    "halfAmount": 650,
+    "members": 142,
+    "payments": 171,
+    "uniquePaidMembers": 168,
+    "pendingMembers": 59,
+    "ledgerIncome": 732237,
+    "ledgerExpense": 630206,
+    "ledgerBalance": 102031,
+    "receiptPrefix": "R",
+    "nextReceiptNumber": 1,
+    "receiptsCount": 0,
+    "voucherCount": 0,
+    "lastBackupAt": "2026-11-28T05:32:57.347Z",
+    "categories": 17,
+    "users": 0,
+    "nonMemberPayers": 85,
+    "nonMemberSample": [
+      "C.D. காளிராஜ்",
+      "c. அழகர்சாமி",
+      "k. சதீஷ்குமார்",
+      "s. சுந்தர்ராஜன் மல்லிகா",
+      "இரா. பெ. சங்கரநாராயணன்"
+    ],
+    "mergeCount": 0,
+    "undatedLedger": 141,
+    "interestOnly": [
+      {
+        "name": "பெருமள் ஈஸ்வரி",
+        "principal": 0,
+        "interest": 3000
+      },
+      {
+        "name": "சி அ. முருகன்",
+        "principal": 0,
+        "interest": 4500
+      },
+      {
+        "name": "M. K. C கார்த்தி",
+        "principal": 0,
+        "interest": 5250
+      },
+      {
+        "name": "C.R.மாரியப்பன்",
+        "principal": 0,
+        "interest": 3750
+      },
+      {
+        "name": "G . ராமராஜ்",
+        "principal": 0,
+        "interest": 1500
+      }
+    ],
+    "festivalLinkedItems": 0,
+    "loanRepayments": 0,
+    "interestPostings": 0,
+    "leasesWithMultipleRates": 2,
+    "ledgerAccounts": [
+      "CASH_BOOK"
+    ]
+  },
+  "consistency": {
+    "paidUnique": 168,
+    "activeMembers": 142,
+    "uiPercentBug": 118,
+    "collected": 215500,
+    "pendingAmountAtStandard": 76700,
+    "dashboardVsLedger": {
+      "note": "Tax collected is from tax_payments; ledger income is separate imported cashbook — they are not required to match, but tax payment action does not post to ledger"
+    }
+  },
+  "error": "error: column \"updatedAt\" of relation \"receipts\" does not exist\n    at /Users/udhayaprakashharitha/Downloads/MC Portfolio/samugam-rajapalayam/node_modules/pg/lib/client.js:694:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///Users/udhayaprakashharitha/Downloads/MC%20Portfolio/samugam-rajapalayam/[eval1]:98:22"
+}

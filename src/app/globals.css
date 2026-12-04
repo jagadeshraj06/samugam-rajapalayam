@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope), var(--font-noto-tamil), ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: var(--font-noto-tamil), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-noto-tamil), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-maroon: var(--maroon);
+  --color-maroon-foreground: var(--maroon-foreground);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-yellow-foreground: var(--brand-yellow-foreground);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-foreground: var(--brand-green-foreground);
+  --color-cream: var(--cream);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Brand */
+  --maroon: #7a130b;
+  --maroon-foreground: #ffffff;
+  --brand-yellow: #fae900;
+  --brand-yellow-foreground: #7a130b;
+  --brand-green: #0e770f;
+  --brand-green-foreground: #ffffff;
+  --cream: #f4f1ea;
+
+  --background: #f4f1ea;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #efebe3;
+  --secondary-foreground: #141414;
+  --muted: #ebe6dc;
+  --muted-foreground: #6b6b6b;
+  --accent: #fae900;
+  --accent-foreground: #7a130b;
+  --destructive: #7a130b;
+  --border: #e4ddd0;
+  --input: #e4ddd0;
+  --ring: #7a130b;
+  --chart-1: #7a130b;
+  --chart-2: #fae900;
+  --chart-3: #0e770f;
+  --chart-4: #141414;
+  --chart-5: #c4b8a0;
+  --radius: 1rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141414;
+  --sidebar-primary: #7a130b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f1ea;
+  --sidebar-accent-foreground: #141414;
+  --sidebar-border: #e4ddd0;
+  --sidebar-ring: #7a130b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    background-color: var(--cream);
+  }
+  body {
+    @apply min-h-dvh bg-cream text-foreground antialiased;
+    background-color: var(--cream);
+  }
+}
+
+@layer components {
+  .data-table {
+    @apply w-full min-w-0 text-left text-sm;
+  }
+  .data-table thead {
+    @apply border-b border-border/60 bg-cream/50;
+  }
+  .data-table th {
+    @apply px-4 py-3.5 text-left text-[11px] font-semibold tracking-wider whitespace-nowrap text-muted-foreground uppercase sm:px-5;
+  }
+  .data-table td {
+    @apply px-4 py-3.5 align-top text-sm leading-relaxed text-foreground sm:px-5;
+  }
+  .data-table tbody tr {
+    @apply border-b border-border/45 transition-colors last:border-0 hover:bg-cream/45;
+  }
+  .data-table td.muted {
+    @apply text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .font-tamil {
+    font-family: var(--font-tamil);
+  }
+  .bento {
+    @apply rounded-3xl bg-card text-card-foreground shadow-sm ring-1 ring-border/30;
+  }
+  .page-grid {
+    @apply grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start;
+  }
+  .pill-nav {
+    @apply rounded-full bg-white shadow-sm;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .receipt-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+}
