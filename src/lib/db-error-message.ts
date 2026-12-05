@@ -6,11 +6,15 @@ export function describeDatabaseError(error: unknown): string {
       return "DATABASE_URL is not set on the server. Add it in Vercel → Settings → Environment Variables (use your Supabase connection string).";
     }
     if (
+      msg.includes("Can't reach database server") ||
       msg.includes("ENOTFOUND") ||
       msg.includes("getaddrinfo") ||
       msg.includes("ETIMEOUT")
     ) {
-      return "Could not reach the database host. Check DATABASE_URL — on Vercel, use Supabase’s pooler URL (not only the direct db.*.supabase.co link).";
+      if (msg.includes("db.") && msg.includes(".supabase.co")) {
+        return "Vercel cannot use Supabase’s direct host (db.….supabase.co). In Supabase → Project → Connect, choose Session pooler, copy that URI, and set it as DATABASE_URL on Vercel, then redeploy.";
+      }
+      return "Could not reach the database host. On Vercel, use Supabase’s Session pooler URI (….pooler.supabase.com:5432), not the direct database host.";
     }
     if (msg.includes("password authentication failed")) {
       return "Database password rejected. Update DATABASE_URL with the current Supabase database password.";

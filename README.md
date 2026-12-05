@@ -22,6 +22,14 @@ Open `/unlock` and enter `APP_ACCESS_PASSWORD` (no email sign-up). Lock from the
 | Receipt print (A4) | Live route `/receipts/[id]` |
 | Import dry-run / confirm | `npm run import:dry` / `import:confirm` |
 
+## Deploy on Vercel
+
+1. Add **Environment variables** (Production): `DATABASE_URL`, `APP_ACCESS_PASSWORD` (same as local).
+2. **Do not** use Supabase’s direct URI (`db.xxxxx.supabase.co:5432`) on Vercel — connections often fail from serverless.
+3. In Supabase → **Connect** → **Session pooler** → copy the Postgres URI (host ends with `pooler.supabase.com:5432`). User looks like `postgres.xxxxx`, not `postgres@db.…`.
+4. Paste that as `DATABASE_URL` on Vercel → **Redeploy**.
+5. Open `https://YOUR_DOMAIN/api/health` — expect `"ok": true`.
+
 ## Setup
 
 ```bash
