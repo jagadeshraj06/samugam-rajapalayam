@@ -10,7 +10,7 @@ export function AppShellFallback() {
       >
         <div className="mx-auto h-[4.25rem] max-w-7xl px-4 lg:px-6" />
       </header>
-      <main className="mx-auto w-full max-w-7xl flex-1 bg-cream px-4 py-6 lg:px-6 lg:py-8">
+      <main className="app-main mx-auto w-full max-w-7xl flex-1 bg-cream px-4 py-4 md:py-6 lg:px-6 lg:py-8">
         <LoadingBlock />
       </main>
     </div>

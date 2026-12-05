@@ -12,7 +12,7 @@ export function PageHeader({
   return (
     <div className="relative z-0 mb-6 space-y-4">
       <div className="min-w-0">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
           {title}
         </h1>
         {description ? (

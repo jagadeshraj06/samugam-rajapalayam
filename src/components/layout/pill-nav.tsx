@@ -3,17 +3,13 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
-  Building2,
-  ChevronDown,
-  Landmark,
-  PartyPopper,
-  Search,
-  Settings,
-  ScrollText,
-  UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+  DESKTOP_MORE_GROUPS,
+  PRIMARY_NAV,
+  isMoreSectionActive,
+  isNavActive,
+} from "@/components/layout/nav-config";
 import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
@@ -25,90 +21,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const PRIMARY = [
-  { href: "/", label: "Home" },
-  { href: "/members", label: "Members" },
-  { href: "/tax", label: "Tax" },
-  { href: "/pending", label: "Pending" },
-  { href: "/ledger", label: "Income" },
-  { href: "/receipts", label: "Receipts" },
-  { href: "/reports", label: "Reports" },
-] as const;
-
-type MoreItem = {
-  href: string;
-  label: string;
-  hint: string;
-  icon: LucideIcon;
-};
-
-const MORE_GROUPS: { label: string; items: MoreItem[] }[] = [
-  {
-    label: "Accounts",
-    items: [
-      {
-        href: "/properties",
-        label: "Properties & rent",
-        hint: "Tenants and outstanding",
-        icon: Building2,
-      },
-      {
-        href: "/loans",
-        label: "Loans & interest",
-        hint: "வட்டி கணக்கு",
-        icon: Landmark,
-      },
-      {
-        href: "/festivals",
-        label: "Festival accounts",
-        hint: "Advances and settlements",
-        icon: PartyPopper,
-      },
-      {
-        href: "/search",
-        label: "Universal search",
-        hint: "Name, phone or MEM-ID",
-        icon: Search,
-      },
-    ],
-  },
-  {
-    label: "Admin",
-    items: [
-      {
-        href: "/settings",
-        label: "Settings",
-        hint: "Receipts and interest rate",
-        icon: Settings,
-      },
-      {
-        href: "/audit",
-        label: "Activity & backup",
-        hint: "Who changed what",
-        icon: ScrollText,
-      },
-      {
-        href: "/users",
-        label: "Users",
-        hint: "Roles and access",
-        icon: UsersRound,
-      },
-    ],
-  },
-];
-
-const MORE_FLAT = MORE_GROUPS.flatMap((g) => g.items);
-
-function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+const PRIMARY_DESKTOP = PRIMARY_NAV;
 
 export function PillNav() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const moreActive = MORE_FLAT.some((item) => isActive(pathname, item.href));
+  const moreActive = isMoreSectionActive(pathname);
 
   useEffect(() => {
     setOpen(false);
@@ -119,8 +38,8 @@ export function PillNav() {
       aria-label="Main"
       className="pill-nav relative z-50 hidden items-center gap-0.5 px-1.5 py-1.5 md:flex"
     >
-      {PRIMARY.map((item) => {
-        const active = isActive(pathname, item.href);
+      {PRIMARY_DESKTOP.map((item) => {
+        const active = isNavActive(pathname, item.href);
         return (
           <Link
             key={item.href}
@@ -166,7 +85,7 @@ export function PillNav() {
             "origin-top-right"
           )}
         >
-          {MORE_GROUPS.map((group, gi) => (
+          {DESKTOP_MORE_GROUPS.map((group, gi) => (
             <div key={group.label}>
               {gi > 0 ? (
                 <DropdownMenuSeparator className="mx-2 my-2 bg-border/80" />
@@ -178,7 +97,7 @@ export function PillNav() {
                 <div className="flex flex-col gap-0.5">
                   {group.items.map((item) => {
                     const Icon = item.icon;
-                    const active = isActive(pathname, item.href);
+                    const active = isNavActive(pathname, item.href);
                     return (
                       <DropdownMenuItem
                         key={item.href}
@@ -224,35 +143,7 @@ export function PillNav() {
   );
 }
 
+/** @deprecated Use MobileTabBar — kept so imports do not break */
 export function MobileNav() {
-  const pathname = usePathname();
-  const items = [
-    ...PRIMARY,
-    ...MORE_FLAT.map((i) => ({ href: i.href, label: i.label })),
-  ];
-
-  return (
-    <nav
-      aria-label="Mobile"
-      className="flex gap-2 overflow-x-auto pb-1 md:hidden"
-    >
-      {items.map((item) => {
-        const active = isActive(pathname, item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
-              active
-                ? "bg-primary text-primary-foreground"
-                : "bg-white text-muted-foreground shadow-sm hover:text-foreground"
-            )}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
+  return null;
 }

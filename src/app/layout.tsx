@@ -21,6 +21,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f4f1ea",
+};
+
 export const metadata: Metadata = {
   title: {
     default: "24 மனை தெலுங்கு செட்டியார் சமூகம்",
@@ -45,7 +52,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col bg-cream font-sans text-foreground">
         {children}
-        <Toaster position="top-center" richColors />
+        <Toaster
+          position="top-center"
+          richColors
+          mobileOffset={{ top: "4rem", bottom: "5.5rem" }}
+        />
       </body>
     </html>
   );

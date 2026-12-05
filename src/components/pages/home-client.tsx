@@ -38,7 +38,7 @@ export function HomeClient() {
         <section className="bento flex flex-col justify-between bg-maroon p-6 text-maroon-foreground md:min-h-44">
           <div>
             <p className="text-sm opacity-90">Tax collected</p>
-            <p className="mt-3 text-4xl font-bold tracking-tight">
+            <p className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
               {formatINRCompact(stats.collected)}
             </p>
           </div>
@@ -48,7 +48,7 @@ export function HomeClient() {
         <section className="bento flex flex-col justify-between p-6 md:min-h-44">
           <div>
             <p className="text-sm text-muted-foreground">Active members</p>
-            <p className="mt-3 text-4xl font-bold tracking-tight">
+            <p className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
               {stats.memberCount}
             </p>
           </div>
@@ -66,7 +66,7 @@ export function HomeClient() {
         <section className="bento flex flex-col justify-between bg-brand-yellow p-6 text-brand-yellow-foreground md:min-h-44">
           <div>
             <p className="text-sm">Pending dues</p>
-            <p className="mt-3 text-4xl font-bold tracking-tight">
+            <p className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
               {formatINRCompact(stats.pendingAmount)}
             </p>
             <p className="mt-1 text-sm opacity-80">
