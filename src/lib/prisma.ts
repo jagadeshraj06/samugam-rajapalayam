@@ -23,31 +23,45 @@ function poolConfig(connectionString: string) {
   url.searchParams.delete("sslmode");
   url.searchParams.delete("uselibpqcompat");
 
+  const serverless =
+    process.env.VERCEL === "1" ||
+    url.hostname.includes("pooler.supabase.com") ||
+    url.searchParams.get("pgbouncer") === "true";
+
   return {
     connectionString: url.toString(),
-    max: 10,
+    max: serverless ? 1 : 10,
+    idleTimeoutMillis: serverless ? 10_000 : 30_000,
     ssl: wantsSsl ? { rejectUnauthorized: false } : undefined,
   };
 }
 
-function createPrismaClient() {
+function createPrismaClient(): PrismaClient {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL is not set");
   }
 
-  const pool = globalForPrisma.pgPool ?? new Pool(poolConfig(connectionString));
-
-  if (process.env.NODE_ENV !== "production") {
-    globalForPrisma.pgPool = pool;
+  if (!globalForPrisma.pgPool) {
+    globalForPrisma.pgPool = new Pool(poolConfig(connectionString));
   }
 
-  const adapter = new PrismaPg(pool);
+  const adapter = new PrismaPg(globalForPrisma.pgPool);
   return new PrismaClient({ adapter });
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+function getPrismaClient(): PrismaClient {
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createPrismaClient();
+  }
+  return globalForPrisma.prisma;
 }
+
+/** Lazy client — does not connect until first query (safe for /api/health checks). */
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, prop, receiver) {
+    const client = getPrismaClient();
+    const value = Reflect.get(client, prop, receiver);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
