@@ -1,12 +1,20 @@
 import { connection } from "next/server";
 import { NextResponse } from "next/server";
+import {
+  databaseHostLabel,
+  isSupabaseDirectHost,
+  resolveDatabaseUrl,
+} from "@/lib/database-url";
 import { prisma } from "@/lib/prisma";
 
 /** Public ping for deploy checks (skipped by unlock middleware). */
 export async function GET() {
   await connection();
-  const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+  const resolved = resolveDatabaseUrl();
+  const hasDatabaseUrl = Boolean(resolved);
   const hasAppPassword = Boolean(process.env.APP_ACCESS_PASSWORD);
+  const databaseHost = databaseHostLabel(resolved);
+  const usingSupabaseDirect = isSupabaseDirectHost(resolved);
 
   let database: "ok" | "error" | "skipped" = "skipped";
   let databaseError: string | undefined;
@@ -18,7 +26,7 @@ export async function GET() {
     } catch (e) {
       database = "error";
       databaseError =
-        e instanceof Error ? e.message.slice(0, 200) : "connect failed";
+        e instanceof Error ? e.message.slice(0, 280) : "connect failed";
     }
   }
 
@@ -30,6 +38,12 @@ export async function GET() {
       databaseUrl: hasDatabaseUrl,
       appPassword: hasAppPassword,
       database,
+      databaseHost,
+      ...(usingSupabaseDirect
+        ? {
+            hint: "Using Supabase direct host (db.*.supabase.co). On Vercel set DATABASE_URL to Session pooler (….pooler.supabase.com:5432) and redeploy.",
+          }
+        : {}),
       ...(databaseError ? { databaseError } : {}),
     },
     { status: ok ? 200 : 503 }
