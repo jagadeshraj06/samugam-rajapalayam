@@ -35,6 +35,20 @@ export const metadata: Metadata = {
   },
   description:
     "Community accounts for 24 மனை தெலுங்கு செட்டியார் சமூகம், Rajapalayam — members, tax, rent, ledger, loans and festivals.",
+  icons: {
+    icon: [
+      { url: "/favicon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+    ],
+    shortcut: "/favicon-48.png",
+    apple: [
+      {
+        url: "/apple-touch-icon.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

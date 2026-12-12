@@ -1,57 +1,48 @@
 #!/usr/bin/env node
 /**
- * Build favicon.ico + app icons from public/community-emblem.jpg
- * (center-crop to square first — wide JPEG squashes badly at 16–32px).
+ * Static favicons in public/ — avoid Next app/icon processing (caused broken tab icons).
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import toIco from "to-ico";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcJpg = path.join(root, "public/community-emblem.jpg");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "samugam-favicon-"));
-const squareJpg = path.join(tmpDir, "square.jpg");
+const squarePng = path.join(tmpDir, "square.png");
 
-function sips(args) {
-  execSync(`sips ${args}`, { stdio: "pipe" });
+const { width, height } = await sharp(srcJpg).metadata();
+const side = Math.min(width ?? 0, height ?? 0);
+if (!side) throw new Error("Could not read emblem dimensions");
+
+const left = Math.floor(((width ?? side) - side) / 2);
+const top = Math.floor(((height ?? side) - side) / 2);
+
+await sharp(srcJpg)
+  .extract({ left, top, width: side, height: side })
+  .png()
+  .toFile(squarePng);
+
+async function writePng(size, outPath) {
+  await sharp(squarePng)
+    .resize(size, size, { fit: "contain", background: "#ffffff" })
+    .png()
+    .toFile(outPath);
 }
 
-function readSize(file) {
-  const out = execSync(`sips -g pixelWidth -g pixelHeight "${file}"`, {
-    encoding: "utf8",
-  });
-  const w = Number(out.match(/pixelWidth: (\d+)/)?.[1]);
-  const h = Number(out.match(/pixelHeight: (\d+)/)?.[1]);
-  if (!w || !h) throw new Error(`Could not read image size: ${file}`);
-  return { w, h };
-}
+const publicDir = path.join(root, "public");
+await writePng(32, path.join(publicDir, "favicon-32.png"));
+await writePng(48, path.join(publicDir, "favicon-48.png"));
+await writePng(180, path.join(publicDir, "apple-touch-icon.png"));
 
-fs.copyFileSync(srcJpg, squareJpg);
-const { w, h } = readSize(squareJpg);
-const side = Math.min(w, h);
-sips(`-c ${side} ${side} "${squareJpg}"`);
-
-function pngAt(size, outPath) {
-  sips(
-    `-s format png -z ${size} ${size} "${squareJpg}" --out "${outPath}"`
-  );
-}
-
-const icoSizes = [16, 32, 48];
-const pngPaths = icoSizes.map((size) => {
-  const p = path.join(tmpDir, `icon-${size}.png`);
-  pngAt(size, p);
-  return p;
-});
-
-const ico = await toIco(pngPaths.map((p) => fs.readFileSync(p)));
-
-fs.writeFileSync(path.join(root, "src/app/favicon.ico"), ico);
-pngAt(96, path.join(root, "src/app/icon.png"));
-pngAt(180, path.join(root, "src/app/apple-icon.png"));
+const png32 = fs.readFileSync(path.join(publicDir, "favicon-32.png"));
+const png48 = fs.readFileSync(path.join(publicDir, "favicon-48.png"));
+const ico = await toIco([png32, png48]);
+fs.writeFileSync(path.join(publicDir, "favicon.ico"), ico);
 
 fs.rmSync(tmpDir, { recursive: true, force: true });
-console.log("Favicons written (square-cropped emblem).");
+console.log("public/favicon-32.png, favicon-48.png, favicon.ico, apple-touch-icon.png");
