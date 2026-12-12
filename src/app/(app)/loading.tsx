@@ -1,5 +1,5 @@
-import { LoadingBlock } from "@/components/shared/loading-block";
+import { AppLoadingChrome } from "@/components/app-data/app-loading-chrome";
 
-export default function Loading() {
-  return <LoadingBlock />;
+export default function AppLoading() {
+  return <AppLoadingChrome />;
 }

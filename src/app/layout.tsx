@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Noto_Sans_Tamil, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
+import { COMMUNITY_LOGO_IMAGE } from "@/lib/brand-logo";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon-48.png",
     apple: [
       {
-        url: "/apple-touch-icon.png",
+        url: "/icons/app-icon-180.png",
         type: "image/png",
         sizes: "180x180",
       },
@@ -58,6 +59,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ta"
       className={`${manrope.variable} ${notoTamil.variable} ${geistMono.variable} h-full bg-cream antialiased`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href={COMMUNITY_LOGO_IMAGE.src}
+          type="image/png"
+        />
+      </head>
       <body className="flex min-h-dvh flex-col bg-cream font-sans text-foreground">
         {children}
         <Toaster

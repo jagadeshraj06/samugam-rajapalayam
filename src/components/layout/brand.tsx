@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { COMMUNITY_LOGO_IMAGE } from "@/lib/brand-logo";
 import { cn } from "@/lib/utils";
@@ -11,13 +10,16 @@ export function BrandMark({ className }: { className?: string }) {
         className
       )}
     >
-      <Image
-        src={COMMUNITY_LOGO_IMAGE}
+      {/* Plain img — avoids Next/image optimizer cache showing stale art on first paint */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={COMMUNITY_LOGO_IMAGE.src}
         alt="24 மனை தெலுங்கு செட்டியார் சமூகம்"
         width={512}
         height={512}
+        decoding="async"
         className="size-full object-contain p-0.5"
-        priority
+        fetchPriority="high"
       />
     </div>
   );

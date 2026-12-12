@@ -1,4 +1,5 @@
 {
+  "id": "/samugam-accounts-v2",
   "name": "24 மனை தெலுங்கு செட்டியார் சமூகம்",
   "short_name": "24 மனை சமூகம்",
   "start_url": "/",
@@ -7,12 +8,12 @@
   "theme_color": "#f4f1ea",
   "icons": [
     {
-      "src": "/apple-touch-icon.png",
+      "src": "/icons/app-icon-180.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "/community-emblem-512.png",
+      "src": "/icons/app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
