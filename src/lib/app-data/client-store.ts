@@ -123,11 +123,15 @@ export const appDataStore = {
     loading = true;
     loadError = null;
     emit();
+    const previousProfiles = snapshot?.memberProfiles;
     loadPromise = (async () => {
       try {
         const next = await fetchSnapshot();
-        snapshot = next;
-        persist(next);
+        snapshot = {
+          ...next,
+          memberProfiles: { ...previousProfiles, ...next.memberProfiles },
+        };
+        persist(snapshot);
       } catch (e) {
         loadError = e instanceof Error ? e.message : "Failed to refresh app data";
       } finally {

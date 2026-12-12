@@ -5,12 +5,11 @@ import { cache } from "react";
 import { getDashboardStats } from "@/lib/data/dashboard";
 import { getFestivalSummary } from "@/lib/data/festivals";
 import { listLoans } from "@/lib/data/loans";
-import { getMemberProfile } from "@/lib/data/member-profile";
 import { listMembers } from "@/lib/data/members";
 import { getRentTotals } from "@/lib/data/properties";
 import { getTaxBoard } from "@/lib/data/tax-board";
-import { serializeMemberProfile } from "@/lib/member-profile-serialize";
 import { prisma } from "@/lib/prisma";
+import { financialYearLabel } from "@/lib/fy";
 import type { AppSnapshot } from "@/lib/app-data/types";
 
 async function buildAppSnapshotUncached(): Promise<AppSnapshot> {
@@ -23,26 +22,25 @@ async function buildAppSnapshotUncached(): Promise<AppSnapshot> {
       listMembers({ taxFilter: "all" }),
       prisma.receipt.findMany({
         orderBy: [{ issuedOn: "desc" }, { number: "desc" }],
-        take: 200,
+        take: 80,
+        select: {
+          id: true,
+          fullNumber: true,
+          payerName: true,
+          purpose: true,
+          issuedOn: true,
+          mode: true,
+          amountPaise: true,
+          amount: true,
+          voidedAt: true,
+        },
       }),
       listLoans(),
       getRentTotals(asOf),
       getFestivalSummary(),
     ]);
 
-  const memberProfiles: AppSnapshot["memberProfiles"] = {};
-  const profiles = await Promise.all(
-    membersList.rows.map((m) => getMemberProfile(m.id))
-  );
-  for (const p of profiles) {
-    if (p) {
-      memberProfiles[p.member.id] = serializeMemberProfile(p);
-    }
-  }
-
-  const fy =
-    profiles.find(Boolean)?.campaign.financialYear ??
-    taxBoard.campaign.financialYear;
+  const fy = taxBoard.campaign.financialYear ?? financialYearLabel();
 
   return {
     loadedAt: asOf.toISOString(),
@@ -87,8 +85,9 @@ async function buildAppSnapshotUncached(): Promise<AppSnapshot> {
       outstandingPaise: m.outstandingPaise?.toString() ?? null,
       openingBalancePaise: m.openingBalancePaise?.toString() ?? null,
       taxPaid: m.taxPaid,
+      currentTaxDueId: m.currentTaxDueId,
     })),
-    memberProfiles,
+    memberProfiles: {},
     receipts: receipts.map((r) => ({
       id: r.id,
       fullNumber: r.fullNumber,

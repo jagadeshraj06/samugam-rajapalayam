@@ -2,22 +2,30 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { notFound } from "next/navigation";
 import { MemberStatusBadge } from "@/components/members/member-status-badge";
 import { MemberProfileView } from "@/components/members/member-profile-view";
+import { useMemberProfile } from "@/components/app-data/use-member-profile";
 import { useAppData } from "@/components/app-data/use-app-data";
+import { LoadingBlock } from "@/components/shared/loading-block";
 import { buttonVariants } from "@/components/ui/button";
 import { taxCategoryLabel } from "@/lib/labels";
 import { formatPaiseINR } from "@/lib/money-paise";
 import { cn } from "@/lib/utils";
 
 export function MemberProfileClient({ memberId }: { memberId: string }) {
-  const data = useAppData();
+  const { dashboard } = useAppData();
   const searchParams = useSearchParams();
   const tab = searchParams.get("tab") ?? undefined;
 
-  const profile = data.memberProfiles[memberId];
-  if (!profile) notFound();
+  const { profile, loading, notFound: missing } = useMemberProfile(memberId);
+  if (loading) return <LoadingBlock />;
+  if (missing || !profile) {
+    return (
+      <p className="py-12 text-center text-sm text-muted-foreground">
+        Member not found.
+      </p>
+    );
+  }
 
   const m = profile.member;
   const isActive = m.status === "ACTIVE";
@@ -122,7 +130,7 @@ export function MemberProfileClient({ memberId }: { memberId: string }) {
       <MemberProfileView
         profile={profile}
         initialTab={tab}
-        deathContributionRupees={data.dashboard.deathContributionRupees}
+        deathContributionRupees={dashboard.deathContributionRupees}
       />
     </div>
   );

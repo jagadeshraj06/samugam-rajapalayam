@@ -74,7 +74,9 @@ export async function listMembers(opts?: {
       }
     }
 
+    let currentTaxDueId: string | null = null;
     if (campaignTax) {
+      currentTaxDueId = campaignTax.id;
       const allocatedPaise = campaignTax.allocations
         .filter((a) => !a.payment.voidedAt)
         .reduce((s, a) => s + a.amountPaise, 0n);
@@ -94,6 +96,7 @@ export async function listMembers(opts?: {
       dueStatus,
       outstandingPaise,
       openingBalancePaise,
+      currentTaxDueId,
     };
   });
 

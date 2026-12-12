@@ -165,13 +165,7 @@ export function MembersClient() {
                         <MemberStatusBadge status={m.status} />
                       ) : (
                         <DueStatusEditor
-                          dueId={(() => {
-                            const profile = data.memberProfiles[m.id];
-                            const fy = data.dashboard.financialYear;
-                            return profile?.dues.find(
-                              (d) => d.kind === "TAX" && d.taxYear === fy
-                            )?.id;
-                          })()}
+                          dueId={m.currentTaxDueId}
                           status={m.dueStatus}
                         />
                       )}

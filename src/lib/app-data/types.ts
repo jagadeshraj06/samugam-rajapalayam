@@ -13,6 +13,8 @@ export type AppMemberRow = {
   outstandingPaise: string | null;
   openingBalancePaise: string | null;
   taxPaid: boolean;
+  /** Current campaign TAX due row — for status editor without loading full profile. */
+  currentTaxDueId: string | null;
 };
 
 export type AppReceiptRow = {
