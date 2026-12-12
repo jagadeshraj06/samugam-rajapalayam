@@ -155,8 +155,8 @@ model Settings {
   bankOpeningPaise     BigInt   @default(0)
   /// Added to each active member when someone is marked deceased (₹20 = 2000 paise)
   deathContributionPaise BigInt @default(2000)
-  backupFrequency      String   @default("daily")
-  backupTime           String   @default("02:00")
+  backupFrequency      String   @default("supabase")
+  backupTime           String   @default("automatic")
   backupRetainDays     Int      @default(30)
   lastBackupAt         DateTime?
   updatedAt            DateTime @updatedAt

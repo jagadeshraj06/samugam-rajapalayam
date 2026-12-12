@@ -77,7 +77,7 @@ const ACCOUNTS_ADMIN: { label: string; items: MoreNavItem[] }[] = [
       },
       {
         href: "/audit",
-        label: "Activity & backup",
+        label: "Activity log",
         hint: "Office audit trail",
         icon: ScrollText,
       },

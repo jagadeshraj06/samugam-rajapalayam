@@ -13,9 +13,6 @@ export const settingsFormSchema = z.object({
   /** UI enters percent e.g. 2.5 → stored as 0.025 */
   interestRateMonthlyPercent: z.coerce.number().min(0).max(100),
   interestPostMonths: z.coerce.number().int().min(1).max(12),
-  backupFrequency: z.string().trim().min(1).max(30),
-  backupTime: z.string().trim().min(1).max(10),
-  backupRetainDays: z.coerce.number().int().min(1).max(3650),
   /** Death-fund amount added per active member when someone is marked deceased */
   deathContributionRupees: z.coerce.number().min(0).max(1_000_000),
 });

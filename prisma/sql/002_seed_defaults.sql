@@ -15,7 +15,7 @@ INSERT INTO settings (
   'R', 'EXP',
   1, 1,
   'INR', 0.025, 3,
-  'daily', '02:00', 30, NOW()
+  'supabase', 'automatic', 30, NOW()
 ) ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO ledger_categories (id, name, "nameTamil", "isSystem", "isDeathFund", "createdAt")

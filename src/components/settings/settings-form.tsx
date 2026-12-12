@@ -18,9 +18,6 @@ type SettingsValues = {
   nextReceiptNumber: number;
   interestRateMonthlyPercent: number;
   interestPostMonths: number;
-  backupFrequency: string;
-  backupTime: string;
-  backupRetainDays: number;
   deathContributionRupees: number;
 };
 
@@ -47,9 +44,6 @@ export function SettingsForm({ values }: { values: SettingsValues }) {
         expenseVoucherPrefix: form.expenseVoucherPrefix,
         interestRateMonthlyPercent: form.interestRateMonthlyPercent,
         interestPostMonths: form.interestPostMonths,
-        backupFrequency: form.backupFrequency,
-        backupTime: form.backupTime,
-        backupRetainDays: form.backupRetainDays,
         deathContributionRupees: form.deathContributionRupees,
       });
       if (!result.ok) {
@@ -79,14 +73,6 @@ export function SettingsForm({ values }: { values: SettingsValues }) {
           type="number"
           value={String(form.interestPostMonths)}
           onChange={(v) => set("interestPostMonths", Number(v) || 3)}
-        />
-        <Field label="Backup frequency" value={form.backupFrequency} onChange={(v) => set("backupFrequency", v)} />
-        <Field label="Backup time" value={form.backupTime} onChange={(v) => set("backupTime", v)} />
-        <Field
-          label="Keep backups (days)"
-          type="number"
-          value={String(form.backupRetainDays)}
-          onChange={(v) => set("backupRetainDays", Number(v) || 30)}
         />
         <Field
           label="Death fund per member (₹)"

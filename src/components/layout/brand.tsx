@@ -1,23 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import { COMMUNITY_LOGO_PATH } from "@/lib/brand-logo";
 import { cn } from "@/lib/utils";
-
-const LOGO_SRC = "/community-logo.jpg";
 
 export function BrandMark({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative size-10 shrink-0 overflow-hidden rounded-xl bg-brand-yellow ring-1 ring-border/40",
+        "relative size-10 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-border/40",
         className
       )}
     >
       <Image
-        src={LOGO_SRC}
+        src={COMMUNITY_LOGO_PATH}
         alt="24 மனை தெலுங்கு செட்டியார் சமூகம்"
-        width={80}
-        height={80}
-        className="size-full object-cover"
+        width={1024}
+        height={682}
+        unoptimized
+        className="size-full object-contain p-0.5"
         priority
       />
     </div>

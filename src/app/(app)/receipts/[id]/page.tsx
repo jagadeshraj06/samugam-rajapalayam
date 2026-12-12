@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BrandMark } from "@/components/layout/brand";
 import { PrintButton } from "@/components/shared/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import { getSettings } from "@/lib/data/settings";
@@ -37,16 +38,23 @@ export default async function ReceiptPrintPage({
 
       <article className="receipt-sheet bento min-h-[70vh] p-8 print:rounded-none print:border print:shadow-none">
         <header className="border-b border-border pb-4">
-          <p className="font-tamil text-xl font-bold">
-            {settings.communityName}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {settings.address || "Rajapalayam"}
-          </p>
-          <p className="mt-3 text-sm">
-            Receipt{" "}
-            <span className="font-mono font-semibold">{receipt.fullNumber}</span>
-          </p>
+          <div className="flex items-start gap-3">
+            <BrandMark className="size-14 rounded-lg" />
+            <div className="min-w-0">
+              <p className="font-tamil text-xl font-bold">
+                {settings.communityName}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {settings.address || "Rajapalayam"}
+              </p>
+              <p className="mt-3 text-sm">
+                Receipt{" "}
+                <span className="font-mono font-semibold">
+                  {receipt.fullNumber}
+                </span>
+              </p>
+            </div>
+          </div>
         </header>
 
         <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">

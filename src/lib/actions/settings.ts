@@ -54,9 +54,6 @@ export async function updateSettingsAction(
           data.interestRateMonthlyPercent / 100
         ),
         interestPostMonths: data.interestPostMonths,
-        backupFrequency: data.backupFrequency,
-        backupTime: data.backupTime,
-        backupRetainDays: data.backupRetainDays,
         deathContributionPaise: rupeesToPaise(
           String(data.deathContributionRupees)
         ),
@@ -77,41 +74,6 @@ export async function updateSettingsAction(
   } catch (e) {
     const message =
       e instanceof Error ? e.message : "Could not save settings.";
-    return fail(message);
-  }
-}
-
-/** Mock backup: stamps lastBackupAt and writes a BACKUP audit row. */
-export async function runBackupAction(): Promise<ActionResult> {
-  try {
-    const user = await requirePermission("backup:run");
-    const settings = await getOrCreateSettings();
-    const now = new Date();
-
-    await prisma.settings.update({
-      where: { id: settings.id },
-      data: { lastBackupAt: now },
-    });
-
-    await writeAuditLog({
-      userId: user.id,
-      action: "BACKUP",
-      entityType: "Settings",
-      entityId: settings.id,
-      summary: "Office backup recorded",
-      details: {
-        frequency: settings.backupFrequency,
-        retainDays: settings.backupRetainDays,
-        at: now.toISOString(),
-      },
-    });
-
-    revalidatePath("/audit");
-    revalidatePath("/settings");
-    return ok();
-  } catch (e) {
-    const message =
-      e instanceof Error ? e.message : "Could not record backup.";
     return fail(message);
   }
 }

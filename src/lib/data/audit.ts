@@ -9,13 +9,3 @@ export async function listAuditLogs(limit = 100) {
     take: limit,
   });
 }
-
-export async function getBackupInfo() {
-  const settings = await prisma.settings.findFirst();
-  return {
-    frequency: settings?.backupFrequency ?? "daily",
-    time: settings?.backupTime ?? "02:00",
-    retainDays: settings?.backupRetainDays ?? 30,
-    lastBackupAt: settings?.lastBackupAt ?? null,
-  };
-}

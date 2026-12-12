@@ -33,9 +33,6 @@ export default async function SettingsPage() {
                 nextReceiptNumber: s.nextReceiptNumber,
                 interestRateMonthlyPercent: Number(s.interestRateMonthly) * 100,
                 interestPostMonths: s.interestPostMonths,
-                backupFrequency: s.backupFrequency,
-                backupTime: s.backupTime,
-                backupRetainDays: s.backupRetainDays,
                 deathContributionRupees:
                   Number(s.deathContributionPaise) / 100,
               }}
