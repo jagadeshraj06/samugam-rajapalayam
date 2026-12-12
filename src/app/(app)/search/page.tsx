@@ -121,13 +121,22 @@ export default async function UniversalSearchPage({
 
       <section className="bento overflow-x-auto ring-1 ring-border/35">
         <table className="data-table min-w-[640px]">
+          <colgroup>
+            <col className="dt-member" />
+            <col className="dt-money" />
+            <col className="dt-money" />
+            <col className="dt-status" />
+            <col className="dt-action" />
+          </colgroup>
           <thead>
             <tr>
               <th>Member</th>
               <th className="text-right">Paid</th>
               <th className="text-right">Outstanding</th>
               <th>Status</th>
-              <th className="w-28" />
+              <th className="text-right">
+                <span className="sr-only">Action</span>
+              </th>
             </tr>
           </thead>
           <tbody>

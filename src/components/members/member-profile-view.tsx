@@ -349,6 +349,15 @@ export function MemberProfileView({
           <div className="space-y-4 lg:col-span-2">
           <ProfilePanel title="Tax dues (all years)">
             <ProfileTable minWidth="640px">
+              <colgroup>
+                <col className="dt-date" />
+                <col className="dt-category" />
+                <col className="dt-money" />
+                <col className="dt-money" />
+                <col className="dt-money" />
+                <col className="dt-money" />
+                <col className="dt-status" />
+              </colgroup>
               <ProfileTableHead>
                 <tr>
                   <th className={profileTh}>Year</th>
@@ -405,27 +414,28 @@ export function MemberProfileView({
               <div className="border-b border-border/70 px-4 py-3 text-sm font-semibold">
                 Rent payments
               </div>
-              <table className="w-full min-w-[520px] text-left text-sm">
-                <thead className="border-b border-border/70 text-xs text-muted-foreground">
+              <table className="data-table min-w-[520px]">
+                <colgroup>
+                  <col className="dt-party" />
+                  <col className="dt-date" />
+                  <col className="dt-date" />
+                  <col className="dt-money" />
+                </colgroup>
+                <thead>
                   <tr>
-                    <th className="px-4 py-3 font-medium">Property</th>
-                    <th className="px-4 py-3 font-medium">Rent month</th>
-                    <th className="px-4 py-3 font-medium">Paid on</th>
-                    <th className="px-4 py-3 text-right font-medium">Amount</th>
+                    <th>Property</th>
+                    <th>Rent month</th>
+                    <th>Paid on</th>
+                    <th className="text-right">Amount</th>
                   </tr>
                 </thead>
                 <tbody>
                   {profile.rentPayments.map((rp) => (
-                    <tr
-                      key={rp.id}
-                      className="border-b border-border/50 hover:bg-cream/40"
-                    >
-                      <td className="px-4 py-2.5">{rp.propertyName}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground">
-                        {formatInMonth(rp.rentMonth)}
-                      </td>
-                      <td className="px-4 py-2.5">{formatInDate(rp.paidOn)}</td>
-                      <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
+                    <tr key={rp.id}>
+                      <td>{rp.propertyName}</td>
+                      <td className="muted">{formatInMonth(rp.rentMonth)}</td>
+                      <td>{formatInDate(rp.paidOn)}</td>
+                      <td className="text-right font-semibold tabular-nums">
                         {formatPaiseINR(rp.amountPaise, { decimals: 0 })}
                       </td>
                     </tr>

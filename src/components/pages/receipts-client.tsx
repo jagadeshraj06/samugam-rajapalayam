@@ -137,28 +137,34 @@ export function ReceiptsClient() {
               ))}
             </ul>
 
-            <div className="hidden overflow-x-auto md:block">
-              <table className="w-full min-w-[680px] text-left text-sm">
-                <thead className="border-b border-border/70 text-xs text-muted-foreground">
+            <div className="table-scroll hidden md:block">
+              <table className="data-table min-w-[680px]">
+                <colgroup>
+                  <col className="dt-receipt-no" />
+                  <col className="dt-party" />
+                  <col className="dt-category" />
+                  <col className="dt-date" />
+                  <col className="dt-status" />
+                  <col className="dt-money" />
+                  <col className="dt-action" />
+                </colgroup>
+                <thead>
                   <tr>
-                    <th className="px-4 py-3 font-medium">Receipt</th>
-                    <th className="px-4 py-3 font-medium">Payer</th>
-                    <th className="px-4 py-3 font-medium">Purpose</th>
-                    <th className="px-4 py-3 font-medium">Date</th>
-                    <th className="px-4 py-3 font-medium">Mode</th>
-                    <th className="px-4 py-3 text-right font-medium">Amount</th>
-                    <th className="px-4 py-3 font-medium">
+                    <th>Receipt</th>
+                    <th>Payer</th>
+                    <th>Purpose</th>
+                    <th>Date</th>
+                    <th>Mode</th>
+                    <th className="text-right">Amount</th>
+                    <th className="text-right">
                       <span className="sr-only">Action</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {receipts.map((r) => (
-                    <tr
-                      key={r.id}
-                      className="border-b border-border/50 transition-colors hover:bg-cream/40"
-                    >
-                      <td className="px-4 py-2.5 font-mono font-medium">
+                    <tr key={r.id}>
+                      <td className="font-mono font-medium">
                         {r.fullNumber}
                         {r.voidedAt ? (
                           <span className="ml-2 font-sans text-xs text-maroon">
@@ -166,22 +172,18 @@ export function ReceiptsClient() {
                           </span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-2.5">{r.payerName}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground">
-                        {r.purpose || "—"}
-                      </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap text-muted-foreground">
+                      <td>{r.payerName}</td>
+                      <td className="muted">{r.purpose || "—"}</td>
+                      <td className="whitespace-nowrap muted">
                         {formatReceiptDate(r.issuedOn)}
                       </td>
-                      <td className="px-4 py-2.5">
-                        {paymentModeLabel(r.mode)}
-                      </td>
-                      <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
+                      <td>{paymentModeLabel(r.mode)}</td>
+                      <td className="text-right font-semibold tabular-nums">
                         {r.amountPaise != null
                           ? formatPaiseINR(r.amountPaise, { decimals: 0 })
                           : formatINRCompact(r.amountLegacy)}
                       </td>
-                      <td className="px-4 py-2.5 text-right">
+                      <td className="text-right">
                         <Link
                           href={`/receipts/${r.id}`}
                           className={cn(

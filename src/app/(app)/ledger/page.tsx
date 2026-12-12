@@ -63,6 +63,14 @@ export default async function LedgerPage() {
 
       <section className="bento mt-4 overflow-x-auto ring-1 ring-border/35">
         <table className="data-table min-w-[720px]">
+          <colgroup>
+            <col className="dt-date" />
+            <col className="dt-party" />
+            <col className="dt-category" />
+            <col className="dt-money" />
+            <col className="dt-money" />
+            <col className="dt-money" />
+          </colgroup>
           <thead>
             <tr>
               <th>Date</th>

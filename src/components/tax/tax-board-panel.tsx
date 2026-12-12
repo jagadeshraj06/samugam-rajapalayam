@@ -235,19 +235,26 @@ export function TaxBoardPanel({
               <TaxRowCard key={r.dueId} row={r} />
             ))}
           </ul>
-          <div className="hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-border/70 text-xs text-muted-foreground">
+          <div className="table-scroll hidden md:block">
+            <table className="data-table min-w-[760px]">
+              <colgroup>
+                <col className="dt-member" />
+                <col className="dt-category" />
+                <col className="dt-money" />
+                <col className="dt-money" />
+                <col className="dt-money" />
+                <col className="dt-status" />
+                <col className="dt-action" />
+              </colgroup>
+              <thead>
                 <tr>
-                  <th className="px-4 py-3 font-medium">Member</th>
-                  <th className="px-4 py-3 font-medium">Category</th>
-                  <th className="px-4 py-3 text-right font-medium">Due</th>
-                  <th className="px-4 py-3 text-right font-medium">Collected</th>
-                  <th className="px-4 py-3 text-right font-medium">
-                    Outstanding
-                  </th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                  <th className="px-4 py-3 font-medium">
+                  <th>Member</th>
+                  <th>Category</th>
+                  <th className="text-right">Due</th>
+                  <th className="text-right">Collected</th>
+                  <th className="text-right">Outstanding</th>
+                  <th>Status</th>
+                  <th className="text-right">
                     <span className="sr-only">Action</span>
                   </th>
                 </tr>
@@ -324,8 +331,8 @@ function TaxRowCard({ row: r }: { row: TaxBoardRowClient }) {
 function TaxRowTable({ row: r }: { row: TaxBoardRowClient }) {
   const unpaid = BigInt(r.outstandingPaise) > 0n;
   return (
-    <tr className="border-b border-border/50 transition-colors hover:bg-cream/40">
-      <td className="px-4 py-3">
+    <tr>
+      <td>
         <Link
           href={`/members/${r.memberId}`}
           className="font-medium hover:underline"
@@ -336,22 +343,22 @@ function TaxRowTable({ row: r }: { row: TaxBoardRowClient }) {
           {r.phone || r.remark || "—"}
         </p>
       </td>
-      <td className="px-4 py-3 text-muted-foreground">
+      <td className="muted">
         {taxCategoryLabel(r.taxCategory)}
       </td>
-      <td className="px-4 py-3 text-right tabular-nums">
+      <td className="text-right tabular-nums">
         {formatPaiseINR(r.amountPaise, { decimals: 0 })}
       </td>
-      <td className="px-4 py-3 text-right tabular-nums text-brand-green">
+      <td className="text-right tabular-nums text-brand-green">
         {formatPaiseINR(r.collectedPaise, { decimals: 0 })}
       </td>
-      <td className="px-4 py-3 text-right font-semibold tabular-nums">
+      <td className="text-right font-semibold tabular-nums">
         {formatPaiseINR(r.outstandingPaise, { decimals: 0 })}
       </td>
-      <td className="px-4 py-3">
+      <td>
         <DueStatusEditor dueId={r.dueId} status={r.status} />
       </td>
-      <td className="px-4 py-3 text-right">
+      <td className="text-right">
         {unpaid ? (
           <Link
             href={`/members/${r.memberId}?tab=pay`}

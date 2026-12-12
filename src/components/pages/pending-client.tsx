@@ -9,6 +9,7 @@ import { useAppData } from "@/components/app-data/use-app-data";
 import { buttonVariants } from "@/components/ui/button";
 import { initials } from "@/lib/auth-shared";
 import { formatPaiseINR } from "@/lib/money-paise";
+import { DataTableShell } from "@/components/shared/data-table-shell";
 import { cn } from "@/lib/utils";
 
 export function PendingClient() {
@@ -123,22 +124,32 @@ export function PendingClient() {
         ))}
       </ul>
 
-      <section className="bento hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border/70 text-xs text-muted-foreground">
+      <DataTableShell className="hidden md:block">
+        <table className="data-table min-w-[720px]">
+          <colgroup>
+            <col className="dt-member" />
+            <col className="dt-money" />
+            <col className="dt-money" />
+            <col className="dt-money" />
+            <col className="dt-status" />
+            <col className="dt-action" />
+          </colgroup>
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-medium">Member</th>
-              <th className="px-4 py-3 text-right font-medium">Due</th>
-              <th className="px-4 py-3 text-right font-medium">Collected</th>
-              <th className="px-4 py-3 text-right font-medium">Outstanding</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium" />
+              <th>Member</th>
+              <th className="text-right">Due</th>
+              <th className="text-right">Collected</th>
+              <th className="text-right">Outstanding</th>
+              <th>Status</th>
+              <th className="text-right">
+                <span className="sr-only">Action</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.dueId} className="border-b border-border/50">
-                <td className="px-4 py-3">
+              <tr key={r.dueId}>
+                <td>
                   <Link
                     href={`/members/${r.memberId}`}
                     className="font-medium hover:underline"
@@ -146,19 +157,19 @@ export function PendingClient() {
                     {r.displayId} · {r.name}
                   </Link>
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums">
+                <td className="text-right tabular-nums">
                   {formatPaiseINR(r.amountPaise, { decimals: 0 })}
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums text-brand-green">
+                <td className="text-right tabular-nums text-brand-green">
                   {formatPaiseINR(r.collectedPaise, { decimals: 0 })}
                 </td>
-                <td className="px-4 py-3 text-right font-semibold tabular-nums">
+                <td className="text-right font-semibold tabular-nums">
                   {formatPaiseINR(r.outstandingPaise, { decimals: 0 })}
                 </td>
-                <td className="px-4 py-3">
+                <td>
                   <StatusBadge status={r.status} />
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="text-right">
                   <Link
                     href={`/members/${r.memberId}?tab=pay`}
                     className={cn(
@@ -173,7 +184,7 @@ export function PendingClient() {
             ))}
           </tbody>
         </table>
-      </section>
+      </DataTableShell>
     </div>
   );
 }

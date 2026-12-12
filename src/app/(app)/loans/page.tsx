@@ -110,38 +110,38 @@ export default async function LoansPage() {
                 ))}
               </ul>
 
-              <div className="hidden overflow-x-auto md:block">
-                <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="border-b border-border/70 text-xs text-muted-foreground">
+              <div className="table-scroll hidden md:block">
+                <table className="data-table min-w-[640px]">
+                  <colgroup>
+                    <col className="dt-member" />
+                    <col className="dt-money" />
+                    <col className="dt-money" />
+                    <col className="dt-money" />
+                    <col className="dt-action" />
+                  </colgroup>
+                  <thead>
                     <tr>
-                      <th className="px-4 py-3 font-medium">Borrower</th>
-                      <th className="px-4 py-3 text-right font-medium">அசல்</th>
-                      <th className="px-4 py-3 text-right font-medium">வட்டி</th>
-                      <th className="px-4 py-3 text-right font-medium">
-                        Next quarter
-                      </th>
-                      <th className="px-4 py-3 font-medium">Actions</th>
+                      <th>Borrower</th>
+                      <th className="text-right">அசல்</th>
+                      <th className="text-right">வட்டி</th>
+                      <th className="text-right">Next quarter</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {data.rows.map((l) => (
-                      <tr
-                        key={l.id}
-                        className="border-b border-border/50 hover:bg-cream/40"
-                      >
-                        <td className="px-4 py-2.5 font-medium">
-                          {l.borrowerName}
-                        </td>
-                        <td className="px-4 py-2.5 text-right tabular-nums">
+                      <tr key={l.id}>
+                        <td className="font-medium">{l.borrowerName}</td>
+                        <td className="text-right tabular-nums">
                           {formatINRCompact(l.principal)}
                         </td>
-                        <td className="px-4 py-2.5 text-right tabular-nums">
+                        <td className="text-right tabular-nums">
                           {formatINRCompact(l.interest)}
                         </td>
-                        <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
+                        <td className="text-right font-semibold tabular-nums">
                           {formatINRCompact(l.nextQuarter)}
                         </td>
-                        <td className="px-4 py-2.5">
+                        <td>
                           <PostInterestButton loanId={l.id} />
                           <LoanRepaymentMiniForm loanId={l.id} />
                         </td>

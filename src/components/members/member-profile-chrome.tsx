@@ -96,10 +96,10 @@ export function ProfilePanel({
   );
 }
 
-export const profileTh =
-  "px-5 py-3.5 text-left text-[11px] font-semibold tracking-wider text-muted-foreground uppercase first:sm:rounded-tl-none";
+/** Extra classes for profile tables built on `.data-table`. */
+export const profileTh = "";
 
-export const profileTd = "px-5 py-4 align-middle text-sm";
+export const profileTd = "";
 
 export function ProfileTable({
   children,
@@ -109,11 +109,8 @@ export function ProfileTable({
   minWidth?: string;
 }) {
   return (
-    <div className="overflow-x-auto">
-      <table
-        className="w-full text-left"
-        style={{ minWidth }}
-      >
+    <div className="table-scroll">
+      <table className="data-table" style={{ minWidth }}>
         {children}
       </table>
     </div>
@@ -121,15 +118,11 @@ export function ProfileTable({
 }
 
 export function ProfileTableHead({ children }: { children: ReactNode }) {
-  return (
-    <thead className="border-b border-border/50 bg-cream/35">
-      {children}
-    </thead>
-  );
+  return <thead>{children}</thead>;
 }
 
 export function ProfileTableBody({ children }: { children: ReactNode }) {
-  return <tbody className="divide-y divide-border/40">{children}</tbody>;
+  return <tbody>{children}</tbody>;
 }
 
 export function ProfileTableRow({

@@ -117,22 +117,53 @@
 
 @layer components {
   .data-table {
-    @apply w-full min-w-0 text-left text-sm;
+    @apply w-full min-w-0 table-fixed border-collapse text-left text-sm;
   }
   .data-table thead {
     @apply border-b border-border/60 bg-cream/50;
   }
   .data-table th {
-    @apply px-4 py-3.5 text-left text-[11px] font-semibold tracking-wider whitespace-nowrap text-muted-foreground uppercase sm:px-5;
+    @apply px-4 py-3 text-left align-middle text-[11px] font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase sm:px-5;
+  }
+  .data-table th.text-right,
+  .data-table td.text-right {
+    text-align: right;
   }
   .data-table td {
-    @apply px-4 py-3.5 align-top text-sm leading-relaxed text-foreground sm:px-5;
+    @apply px-4 py-3 align-middle text-sm leading-snug text-foreground sm:px-5;
   }
   .data-table tbody tr {
     @apply border-b border-border/45 transition-colors last:border-0 hover:bg-cream/45;
   }
   .data-table td.muted {
     @apply text-muted-foreground;
+  }
+  .data-table col.dt-member {
+    width: 32%;
+  }
+  .data-table col.dt-category {
+    width: 14%;
+  }
+  .data-table col.dt-money {
+    width: 12%;
+  }
+  .data-table col.dt-status {
+    width: 14%;
+  }
+  .data-table col.dt-action {
+    width: 11%;
+  }
+  .data-table col.dt-receipt-no {
+    width: 12%;
+  }
+  .data-table col.dt-date {
+    width: 12%;
+  }
+  .data-table col.dt-party {
+    width: 22%;
+  }
+  .data-table col.dt-flex {
+    width: auto;
   }
 }
 
