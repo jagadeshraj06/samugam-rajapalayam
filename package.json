@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "dev:webpack": "next dev -H 127.0.0.1 --webpack",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && npm run brand:icons && next build",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate",
@@ -17,7 +17,8 @@
     "import:dry": "node scripts/import-all.mjs",
     "import:confirm": "node scripts/import-all.mjs --confirm",
     "seed:rent": "node scripts/seed-rent.mjs",
-    "favicon": "node scripts/gen-favicon.mjs",
+    "brand:icons": "node scripts/sync-brand-emblem.mjs && node scripts/gen-favicon.mjs",
+    "favicon": "npm run brand:icons",
     "test": "vitest run",
     "postinstall": "prisma generate"
   },

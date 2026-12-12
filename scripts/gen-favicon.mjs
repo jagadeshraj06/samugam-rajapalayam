@@ -9,9 +9,11 @@ import sharp from "sharp";
 import toIco from "to-ico";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const squarePng = path.join(root, "src/assets/samugam-emblem.png");
+const squarePng = path.join(root, "src/assets/heraldic-lion-emblem.png");
 if (!fs.existsSync(squarePng)) {
-  throw new Error("Missing src/assets/samugam-emblem.png — run emblem setup first");
+  throw new Error(
+    "Missing src/assets/heraldic-lion-emblem.png — run: npm run brand:icons"
+  );
 }
 
 async function writePng(size, outPath) {
@@ -28,8 +30,10 @@ const iconsDir = path.join(publicDir, "icons");
 fs.mkdirSync(iconsDir, { recursive: true });
 await writePng(180, path.join(iconsDir, "app-icon-180.png"));
 await writePng(512, path.join(iconsDir, "app-icon-512.png"));
-fs.copyFileSync(path.join(iconsDir, "app-icon-180.png"), path.join(publicDir, "apple-touch-icon.png"));
-fs.copyFileSync(path.join(iconsDir, "app-icon-512.png"), path.join(publicDir, "community-emblem-512.png"));
+fs.copyFileSync(
+  path.join(iconsDir, "app-icon-180.png"),
+  path.join(publicDir, "apple-touch-icon.png")
+);
 
 const png32 = fs.readFileSync(path.join(publicDir, "favicon-32.png"));
 const png48 = fs.readFileSync(path.join(publicDir, "favicon-48.png"));

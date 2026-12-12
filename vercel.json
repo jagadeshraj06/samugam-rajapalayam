@@ -14,6 +14,11 @@
       "source": "/community-logo.jpg",
       "destination": "/icons/app-icon-512.png",
       "permanent": true
+    },
+    {
+      "source": "/community-emblem-512.png",
+      "destination": "/icons/app-icon-512.png",
+      "permanent": true
     }
   ]
 }
