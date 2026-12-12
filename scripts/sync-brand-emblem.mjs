@@ -20,7 +20,7 @@ const trimmed = await sharp(sourceJpg).trim({ threshold: 12 }).toBuffer();
 await sharp(trimmed)
   .resize(512, 512, {
     fit: "contain",
-    background: { r: 255, g: 255, b: 255, alpha: 1 },
+    background: { r: 244, g: 241, b: 234, alpha: 1 },
   })
   .png()
   .toFile(outPng);

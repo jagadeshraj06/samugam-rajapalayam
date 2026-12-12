@@ -106,11 +106,16 @@
   }
   html {
     @apply font-sans;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     color-scheme: light;
     background-color: var(--cream);
   }
   body {
-    @apply min-h-dvh bg-cream text-foreground antialiased;
+    @apply min-h-dvh w-full min-w-0 bg-cream text-foreground antialiased;
+    max-width: 100%;
+    overflow-x: hidden;
     background-color: var(--cream);
   }
 }

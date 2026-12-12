@@ -16,20 +16,44 @@ if (!fs.existsSync(squarePng)) {
   );
 }
 
-async function writePng(size, outPath) {
+/** Matches app --cream so PWA splash / maskable icons are not letterboxed black. */
+const CREAM = { r: 244, g: 241, b: 234, alpha: 1 };
+
+async function writeIcon(size, outPath) {
   await sharp(squarePng)
-    .resize(size, size, { fit: "contain", background: "#ffffff" })
+    .resize(size, size, { fit: "contain", background: CREAM })
+    .png()
+    .toFile(outPath);
+}
+
+/** Maskable safe zone ~80% — flag fills center so Android standalone splash is not a tiny strip. */
+async function writeMaskableIcon(size, outPath) {
+  const inner = Math.round(size * 0.8);
+  const emblem = await sharp(squarePng)
+    .resize(inner, inner, { fit: "contain", background: CREAM })
+    .png()
+    .toBuffer();
+  await sharp({
+    create: {
+      width: size,
+      height: size,
+      channels: 4,
+      background: CREAM,
+    },
+  })
+    .composite([{ input: emblem, gravity: "center" }])
     .png()
     .toFile(outPath);
 }
 
 const publicDir = path.join(root, "public");
-await writePng(32, path.join(publicDir, "favicon-32.png"));
-await writePng(48, path.join(publicDir, "favicon-48.png"));
+await writeIcon(32, path.join(publicDir, "favicon-32.png"));
+await writeIcon(48, path.join(publicDir, "favicon-48.png"));
 const iconsDir = path.join(publicDir, "icons");
 fs.mkdirSync(iconsDir, { recursive: true });
-await writePng(180, path.join(iconsDir, "app-icon-180.png"));
-await writePng(512, path.join(iconsDir, "app-icon-512.png"));
+await writeIcon(180, path.join(iconsDir, "app-icon-180.png"));
+await writeIcon(512, path.join(iconsDir, "app-icon-512.png"));
+await writeMaskableIcon(512, path.join(iconsDir, "app-icon-512-maskable.png"));
 fs.copyFileSync(
   path.join(iconsDir, "app-icon-180.png"),
   path.join(publicDir, "apple-touch-icon.png")

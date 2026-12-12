@@ -1,22 +1,32 @@
 {
-  "id": "/samugam-accounts-heraldic-lion",
+  "id": "/samugam-accounts-heraldic-lion-v3",
   "name": "24 மனை தெலுங்கு செட்டியார் சமூகம்",
   "short_name": "24 மனை சமூகம்",
-  "start_url": "/",
+  "description": "Community accounts — members, tax, rent, ledger, loans",
+  "start_url": "/unlock?next=%2F",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f4f1ea",
   "theme_color": "#f4f1ea",
   "icons": [
     {
       "src": "/icons/app-icon-180.png",
       "sizes": "180x180",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/icons/app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/app-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

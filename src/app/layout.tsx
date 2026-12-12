@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Noto_Sans_Tamil, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
-import { COMMUNITY_LOGO_IMAGE } from "@/lib/brand-logo";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -37,6 +36,11 @@ export const metadata: Metadata = {
   description:
     "Community accounts for 24 மனை தெலுங்கு செட்டியார் சமூகம், Rajapalayam — members, tax, rent, ledger, loans and festivals.",
   manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "24 மனை சமூகம்",
+    statusBarStyle: "default",
+  },
   icons: {
     icon: [
       { url: "/favicon-48.png", type: "image/png", sizes: "48x48" },
@@ -59,15 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ta"
       className={`${manrope.variable} ${notoTamil.variable} ${geistMono.variable} h-full bg-cream antialiased`}
     >
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href={COMMUNITY_LOGO_IMAGE.src}
-          type="image/png"
-        />
-      </head>
-      <body className="flex min-h-dvh flex-col bg-cream font-sans text-foreground">
+      <body className="flex min-h-dvh w-full min-w-0 flex-col bg-cream font-sans text-foreground">
         {children}
         <Toaster
           position="top-center"
