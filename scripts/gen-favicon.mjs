@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Build favicon.ico + app icons from public/community-emblem.jpg
+ * (center-crop to square first — wide JPEG squashes badly at 16–32px).
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -12,16 +13,35 @@ import toIco from "to-ico";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcJpg = path.join(root, "public/community-emblem.jpg");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "samugam-favicon-"));
+const squareJpg = path.join(tmpDir, "square.jpg");
+
+function sips(args) {
+  execSync(`sips ${args}`, { stdio: "pipe" });
+}
+
+function readSize(file) {
+  const out = execSync(`sips -g pixelWidth -g pixelHeight "${file}"`, {
+    encoding: "utf8",
+  });
+  const w = Number(out.match(/pixelWidth: (\d+)/)?.[1]);
+  const h = Number(out.match(/pixelHeight: (\d+)/)?.[1]);
+  if (!w || !h) throw new Error(`Could not read image size: ${file}`);
+  return { w, h };
+}
+
+fs.copyFileSync(srcJpg, squareJpg);
+const { w, h } = readSize(squareJpg);
+const side = Math.min(w, h);
+sips(`-c ${side} ${side} "${squareJpg}"`);
 
 function pngAt(size, outPath) {
-  execSync(
-    `sips -s format png -z ${size} ${size} "${srcJpg}" --out "${outPath}"`,
-    { stdio: "pipe" }
+  sips(
+    `-s format png -z ${size} ${size} "${squareJpg}" --out "${outPath}"`
   );
 }
 
-const sizes = [16, 32, 48];
-const pngPaths = sizes.map((size) => {
+const icoSizes = [16, 32, 48];
+const pngPaths = icoSizes.map((size) => {
   const p = path.join(tmpDir, `icon-${size}.png`);
   pngAt(size, p);
   return p;
@@ -29,17 +49,9 @@ const pngPaths = sizes.map((size) => {
 
 const ico = await toIco(pngPaths.map((p) => fs.readFileSync(p)));
 
-const targets = [
-  path.join(root, "src/app/favicon.ico"),
-  path.join(root, "public/favicon.ico"),
-];
-for (const t of targets) {
-  fs.writeFileSync(t, ico);
-}
-
-pngAt(32, path.join(root, "src/app/icon.png"));
-pngAt(48, path.join(root, "public/favicon.png"));
+fs.writeFileSync(path.join(root, "src/app/favicon.ico"), ico);
+pngAt(96, path.join(root, "src/app/icon.png"));
 pngAt(180, path.join(root, "src/app/apple-icon.png"));
 
 fs.rmSync(tmpDir, { recursive: true, force: true });
-console.log("Favicons written from community-emblem.jpg");
+console.log("Favicons written (square-cropped emblem).");
