@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { COMMUNITY_LOGO_PATH } from "@/lib/brand-logo";
+import { COMMUNITY_LOGO_IMAGE } from "@/lib/brand-logo";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -12,11 +12,10 @@ export function BrandMark({ className }: { className?: string }) {
       )}
     >
       <Image
-        src={COMMUNITY_LOGO_PATH}
+        src={COMMUNITY_LOGO_IMAGE}
         alt="24 மனை தெலுங்கு செட்டியார் சமூகம்"
-        width={1024}
-        height={682}
-        unoptimized
+        width={512}
+        height={512}
         className="size-full object-contain p-0.5"
         priority
       />

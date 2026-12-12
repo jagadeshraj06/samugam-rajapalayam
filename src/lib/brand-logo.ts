@@ -1,2 +1,4 @@
-/** Community heraldic emblem (updated Dec 2025). */
-export const COMMUNITY_LOGO_PATH = "/community-emblem.jpg" as const;
+import communityEmblem from "@/assets/community-emblem.png";
+
+/** Bundled emblem (content-hashed on deploy — avoids stale mobile/CDN cache on /community-emblem.jpg). */
+export const COMMUNITY_LOGO_IMAGE = communityEmblem;

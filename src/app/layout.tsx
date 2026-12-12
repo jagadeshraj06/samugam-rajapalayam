@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   },
   description:
     "Community accounts for 24 மனை தெலுங்கு செட்டியார் சமூகம், Rajapalayam — members, tax, rent, ledger, loans and festivals.",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: "/favicon-48.png", type: "image/png", sizes: "48x48" },
